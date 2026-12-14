@@ -5,7 +5,8 @@ CHIRP-Dateien für ATC-Frequenzen
 
 Dieses Repository generiert CHIRP-Speicherdateien zum Laden in Ihr Quansheng-Funkgerät.
 
-**🆕 Neu: Wählen Sie aus, welche Dateien Sie herunterladen möchten — [Liste](https://diaznet.github.io/chirp-atc/de/) | [Karte](https://diaznet.github.io/chirp-atc/de/map.html)**
+<h2 align="center">🆕 Neu: Wählen Sie aus, welche Dateien Sie herunterladen möchten<br>
+<a href="https://diaznet.github.io/chirp-atc/de/">Liste</a> | <a href="https://diaznet.github.io/chirp-atc/de/map.html">Karte</a></h2>
 
 <p align="center">
   <img src="img/qs.jpg" />
