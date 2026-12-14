@@ -71,7 +71,7 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 |-----------------|----------------------------|------------------------|------------|---------------------|
 | Suisse          | Geneva-Leman               | 46.1868, 6.1283        | 50         | Genève              |
 | Suisse          | Lausanne-Vaud              | 46.5538, 6.6884        | 50         | Lausanne            |
-| Suisse          | Fribourg-Gruyère           | 46.8035, 7.1556        | 50         | Fribourg            |
+| Suisse          | Fribourg-Gruyere           | 46.8035, 7.1556        | 50         | Fribourg            |
 | Suisse          | Neuchatel-Jura             | 46.9952, 6.9313        | 50         | Neuchâtel           |
 | Suisse          | Bern-Capital               | 46.9458, 7.4461        | 50         | Berne               |
 | Suisse          | Basel-North                | 47.564, 7.5836         | 50         | Bâle                |
@@ -79,17 +79,17 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Suisse          | Lucerne-Central            | 47.0556, 8.3007        | 50         | Lucerne             |
 | Suisse          | Zurich-Metropolis          | 47.3726, 8.5417        | 50         | Zurich              |
 | Suisse          | Ticino-South               | 46.0068, 8.9505        | 50         | Lugano              |
-| France          | Île-de-France              | 47.9112, 1.9113        | 150        | Orléans             |
+| France          | Ile-de-France              | 47.9112, 1.9113        | 150        | Orléans             |
 | France          | Normandie-Bretagne Est     | 49.1199, -1.0883       | 150        | Saint-Lô            |
 | France          | Bretagne Ouest             | 47.997, -4.0911        | 150        | Quimper             |
 | France          | Pays de la Loire           | 47.4918, -0.5445       | 150        | Angers              |
 | France          | Poitou-Charentes           | 46.5836, 0.3595        | 150        | Poitiers            |
 | France          | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150        | Bordeaux            |
-| France          | Midi-Pyrénées              | 43.6054, 1.44          | 150        | Toulouse            |
+| France          | Midi-Pyrenees              | 43.6054, 1.44          | 150        | Toulouse            |
 | France          | Languedoc-Roussillon       | 43.6078, 3.8856        | 150        | Montpellier         |
-| France          | Provence-Alpes-Côte d'Azur | 43.3276, 5.3867        | 150        | Marseille           |
-| France          | Rhône-Alpes                | 45.7578, 4.832         | 150        | Lyon                |
-| France          | Bourgogne-Franche-Comté    | 47.3229, 5.0375        | 150        | Dijon               |
+| France          | Provence-Alpes-Cote-Azur   | 43.3276, 5.3867        | 150        | Marseille           |
+| France          | Rhone-Alpes                | 45.7578, 4.832         | 150        | Lyon                |
+| France          | Bourgogne-Franche-Comte    | 47.3229, 5.0375        | 150        | Dijon               |
 | France          | Grand Est Ouest            | 48.6937, 6.1834        | 150        | Nancy               |
 | France          | Grand Est Est              | 48.5977, 7.7858        | 150        | Strasbourg          |
 | France          | Hauts-de-France Ouest      | 49.9004, 2.2897        | 150        | Amiens              |

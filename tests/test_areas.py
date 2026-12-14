@@ -68,6 +68,20 @@ def test_area_names_are_unique_within_a_country(country):
     assert not duplicates, "duplicate area names in {}: {}".format(country['country_code'], duplicates)
 
 
+@pytest.mark.parametrize("pair", AREAS, ids=area_id)
+def test_area_name_survives_github_asset_naming(pair):
+    """
+    GitHub rewrites release asset names it cannot store verbatim: accents are
+    stripped and an apostrophe becomes '.'. The uploaded name then no longer
+    matches the local file, and the workflow's cleanup step deletes the asset
+    (this silently dropped 12 CSVs from airac-2612). Keep area names to
+    characters that survive unchanged.
+    """
+    name = pair[1]['name']
+    assert name.isascii(), "area name must be ASCII to publish as a release asset: {!r}".format(name)
+    assert "'" not in name, "apostrophe becomes '.' in a release asset name: {!r}".format(name)
+
+
 def test_generated_filenames_are_unique():
     """Two areas whose names differ only by spacing would overwrite each other's CSV."""
     filenames = []
