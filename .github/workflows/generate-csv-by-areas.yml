@@ -133,6 +133,8 @@ jobs:
         Data is sourced from [OpenAIP](https://www.openaip.net/), a community-maintained
         database that is not itself updated on the AIRAC schedule. Always check official
         publications before relying on a frequency.
+
+        Prefer picking files by hand? [Browse by country or on a map](https://diaznet.github.io/chirp-atc/).
         EOF
 
         if gh release view "$TAG" >/dev/null 2>&1; then
