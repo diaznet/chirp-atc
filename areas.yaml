@@ -197,6 +197,67 @@ countries:
     country_code: "LU"
   - name: "Netherlands"
     country_code: "NL"
+  - name: "Italy"
+    country_code: "IT"
+    areas:
+      - name: "Nord-Ovest"
+        reference_city: "Milano"
+        latitude: 45.4642
+        longitude: 9.1900
+        radius: 150
+      - name: "Piemonte-Liguria"
+        reference_city: "Torino"
+        latitude: 45.0703
+        longitude: 7.6869
+        radius: 150
+      - name: "Nord-Est"
+        reference_city: "Venezia"
+        latitude: 45.4408
+        longitude: 12.3155
+        radius: 150
+      - name: "Centro"
+        reference_city: "Firenze"
+        latitude: 43.7696
+        longitude: 11.2558
+        radius: 150
+      - name: "Roma"
+        reference_city: "Roma"
+        latitude: 41.9028
+        longitude: 12.4964
+        radius: 150
+      - name: "Abruzzo-Marche"
+        reference_city: "Pescara"
+        latitude: 42.4618
+        longitude: 14.2161
+        radius: 150
+      - name: "Campania-Molise"
+        reference_city: "Napoli"
+        latitude: 40.8518
+        longitude: 14.2681
+        radius: 150
+      - name: "Puglia"
+        reference_city: "Bari"
+        latitude: 41.1171
+        longitude: 16.8719
+        # Reaches the tip of Salento (Lecce, Melpignano).
+        radius: 180
+      - name: "Calabria-Basilicata"
+        reference_city: "Lamezia Terme"
+        latitude: 38.9650
+        longitude: 16.2600
+        radius: 150
+      - name: "Sicilia"
+        reference_city: "Enna"
+        latitude: 37.5667
+        longitude: 14.2667
+        # Centred inland to cover the island, and far enough to reach
+        # Pantelleria and Lampedusa.
+        radius: 280
+      - name: "Sardegna"
+        reference_city: "Oristano"
+        latitude: 39.9000
+        longitude: 9.1000
+        radius: 180
   - name: "Spain"
     country_code: "ES"
     areas:

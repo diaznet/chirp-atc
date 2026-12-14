@@ -56,6 +56,7 @@ ou filtrez dans CHIRP.
 | Luxembourg      | LU   | country file only |
 | Pays-Bas        | NL   | country file only |
 | Espagne         | ES   | 14                |
+| Italie          | IT   | 11                |
 
 ## Tableau des zones
 
@@ -116,6 +117,17 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Espagne         | Asturias-Leon              | 43.3619, -5.8494       | 150        | Oviedo              |
 | Espagne         | Extremadura                | 38.9165, -6.3436       | 150        | Mérida              |
 | Espagne         | Canarias                   | 28.3000, -15.9000      | 250        | Las Palmas          |
+| Italie          | Nord-Ovest                 | 45.4642, 9.1900        | 150        | Milan               |
+| Italie          | Piemonte-Liguria           | 45.0703, 7.6869        | 150        | Turin               |
+| Italie          | Nord-Est                   | 45.4408, 12.3155       | 150        | Venise              |
+| Italie          | Centro                     | 43.7696, 11.2558       | 150        | Florence            |
+| Italie          | Roma                       | 41.9028, 12.4964       | 150        | Rome                |
+| Italie          | Abruzzo-Marche             | 42.4618, 14.2161       | 150        | Pescara             |
+| Italie          | Campania-Molise            | 40.8518, 14.2681       | 150        | Naples              |
+| Italie          | Puglia                     | 41.1171, 16.8719       | 180        | Bari                |
+| Italie          | Calabria-Basilicata        | 38.9650, 16.2600       | 150        | Lamezia Terme       |
+| Italie          | Sicilia                    | 37.5667, 14.2667       | 280        | Enna                |
+| Italie          | Sardegna                   | 39.9000, 9.1000        | 180        | Oristano            |
 
 # get_frequencies.py
 

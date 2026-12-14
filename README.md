@@ -55,6 +55,7 @@ channels than a radio can store, so use an area list where one exists, or filter
 | Luxembourg    | LU   | country file only |
 | Netherlands   | NL   | country file only |
 | Spain         | ES   | 14                |
+| Italy         | IT   | 11                |
 
 ## Areas Table
 
@@ -115,6 +116,17 @@ The following table represents the currently areas-specific generated CSVs:
 | Spain         | Asturias-Leon              | 43.3619, -5.8494       | 150         | Oviedo              |
 | Spain         | Extremadura                | 38.9165, -6.3436       | 150         | Mérida              |
 | Spain         | Canarias                   | 28.3000, -15.9000      | 250         | Las Palmas          |
+| Italy         | Nord-Ovest                 | 45.4642, 9.1900        | 150         | Milano              |
+| Italy         | Piemonte-Liguria           | 45.0703, 7.6869        | 150         | Torino              |
+| Italy         | Nord-Est                   | 45.4408, 12.3155       | 150         | Venezia             |
+| Italy         | Centro                     | 43.7696, 11.2558       | 150         | Firenze             |
+| Italy         | Roma                       | 41.9028, 12.4964       | 150         | Roma                |
+| Italy         | Abruzzo-Marche             | 42.4618, 14.2161       | 150         | Pescara             |
+| Italy         | Campania-Molise            | 40.8518, 14.2681       | 150         | Napoli              |
+| Italy         | Puglia                     | 41.1171, 16.8719       | 180         | Bari                |
+| Italy         | Calabria-Basilicata        | 38.9650, 16.2600       | 150         | Lamezia Terme       |
+| Italy         | Sicilia                    | 37.5667, 14.2667       | 280         | Enna                |
+| Italy         | Sardegna                   | 39.9000, 9.1000        | 180         | Oristano            |
 
 # get_frequencies.py
 
