@@ -10,8 +10,9 @@ import pycountry
 import pytest
 import yaml
 
-from build_all import area_location, area_suffix
+from build_all import AREA_TYPES, area_location, area_suffix
 from chirp_model import csv_filename
+from openaip_frequencies.consts import Consts
 from openaip_frequencies.openaipfrequencies import OpenAIPFrequencies
 
 AREAS_FILE = Path(__file__).resolve().parent.parent / 'areas.yaml'
@@ -80,6 +81,32 @@ def test_area_name_survives_github_asset_naming(pair):
     name = pair[1]['name']
     assert name.isascii(), "area name must be ASCII to publish as a release asset: {!r}".format(name)
     assert "'" not in name, "apostrophe becomes '.' in a release asset name: {!r}".format(name)
+
+
+def test_collections_sharing_an_export_never_overlap_type_codes():
+    """
+    military_aerodromes/military_heliports/civil_heliports share the 'apt'
+    export with airports (see Consts.OEAIP_TYPES_MAPPING): a shared OpenAIP
+    type code between any two of them would make the same channel appear in
+    two different CHIRP CSVs.
+    """
+    by_export = collections.defaultdict(list)
+    for name, export in Consts.OEAIP_TYPES_MAPPING.items():
+        by_export[export].append(name)
+
+    for export, names in by_export.items():
+        seen = {}
+        for name in names:
+            for code in Consts.OEAIP_ENABLED_AIRPORT_TYPES[name]:
+                assert code not in seen, "{} export: type code {} used by both {!r} and {!r}".format(
+                    export, code, seen.get(code), name)
+                seen[code] = name
+
+
+def test_areas_only_ever_build_area_types():
+    assert set(AREA_TYPES) <= set(get_args(OpenAIPFrequencies.get_supported_types()))
+    assert set(AREA_TYPES) == {'airports', 'airspaces'}, \
+        "a new type here must be a deliberate choice: it changes what every area builds"
 
 
 def test_generated_filenames_are_unique():

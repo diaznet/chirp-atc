@@ -38,6 +38,9 @@ Note that the data comes from OpenAIP, a community-maintained database that is n
 
 There is a set per country, and a set per specific area (see [below](#areas-table)).
 
+Airports and airspaces are also available per area. Military aerodromes, military heliports and
+civil heliports are country-wide only: every country's lists fit a radio's memory without splitting.
+
 For more CSVs, pull-request or open an issue.
 
 ## Countries Table
@@ -173,7 +176,7 @@ exempt: they are too large by nature, so pick an area list or filter them in CHI
 ## Features
 
 - Extracts ATC frequencies from OpenAIP based on a country or region.
-- Allows filtering by frequency type (e.g., airports, airspaces).
+- Allows filtering by frequency type (airports, airspaces, military aerodromes, military heliports, civil heliports).
 - Supports specifying a search center as latitude/longitude and a radius for a targeted geographical area.
 - Outputs data in either `CHIRP-CSV` or `Console-JSON` format.
 - Supports debugging mode for troubleshooting.
@@ -223,7 +226,8 @@ options:
   -c COUNTRY [COUNTRY ...], --country COUNTRY [COUNTRY ...]
                         ISO alpha-2 country codes.
   -t TYPE [TYPE ...], --type TYPE [TYPE ...]
-                        Types of frequencies. Supported values are 'airports', 'airspaces'. Defaults to all.
+                        Types of frequencies. Supported values are 'airports', 'airspaces', 'military_aerodromes',
+                        'military_heliports', 'civil_heliports'. Defaults to all.
   -l LAT LON, --location LAT LON
                         Latitude and longitude of a search center, to narrow down the output to a specific area.
                         Repeat the option to pair one center with each country.
@@ -243,6 +247,9 @@ options:
 - `-t TYPE [TYPE ...], --type TYPE [TYPE ...]`: Specify the type of frequencies you want to retrieve. Options are:
   - `airports`
   - `airspaces`
+  - `military_aerodromes`
+  - `military_heliports`
+  - `civil_heliports`
   - Default is all.
 - `-l LAT LON, --location LAT LON`: Narrow down the results to an area around a point, given as latitude and longitude. Repeat the option to pair one search center with each country.
 - `-r RADIUS, --radius RADIUS`: Specify the radius (in kilometers) around the search center to narrow down the results. Default is no radius, or 50 km when a location is given.

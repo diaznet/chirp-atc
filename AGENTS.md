@@ -49,6 +49,16 @@ documents, and `.trail/learnings/` records the two incidents behind the current 
 postal codes; adding one back reintroduces a CI dependency on Nominatim's 1 req/s policy,
 which blocks CI IPs.
 
+**Not every collection is an OpenAIP export.** `military_aerodromes`, `military_heliports`
+and `civil_heliports` are airport-type subsets, sharing the `apt` file already downloaded
+for `airports` (see `Consts.OEAIP_TYPES_MAPPING`); adding one costs no extra download, but
+its OpenAIP type codes (`Consts.OEAIP_ENABLED_AIRPORT_TYPES`) must not overlap another
+collection on the same export, or a channel appears in two CSVs
+(`test_collections_sharing_an_export_never_overlap_type_codes` catches this). All five
+collections fit every country's whole list under 200 channels, so areas only ever build
+`build_all.AREA_TYPES` (airports, airspaces); a new collection is country-wide only unless
+a future country makes one of these too large to load as-is.
+
 ## Conventions
 
 - Constructor parameters are underscore-prefixed (`_country_code`, `_location`); plain
