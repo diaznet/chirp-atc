@@ -61,7 +61,7 @@ countries:
         latitude: 46.5538
         longitude: 6.6884
         radius: 50
-      - name: "Fribourg-Gruyère"
+      - name: "Fribourg-Gruyere"
         reference_city: "Fribourg"
         latitude: 46.8035
         longitude: 7.1556
@@ -104,7 +104,7 @@ countries:
   - name: "France"
     country_code: "FR"
     areas:
-      - name: "Île-de-France"
+      - name: "Ile-de-France"
         reference_city: "Orléans"
         latitude: 47.9112
         longitude: 1.9113
@@ -134,7 +134,7 @@ countries:
         latitude: 44.8375
         longitude: -0.5874
         radius: 150
-      - name: "Midi-Pyrénées"
+      - name: "Midi-Pyrenees"
         reference_city: "Toulouse"
         latitude: 43.6054
         longitude: 1.44
@@ -144,17 +144,17 @@ countries:
         latitude: 43.6078
         longitude: 3.8856
         radius: 150
-      - name: "Provence-Alpes-Côte d'Azur"
+      - name: "Provence-Alpes-Cote-Azur"
         reference_city: "Marseille"
         latitude: 43.3276
         longitude: 5.3867
         radius: 150
-      - name: "Rhône-Alpes"
+      - name: "Rhone-Alpes"
         reference_city: "Lyon"
         latitude: 45.7578
         longitude: 4.832
         radius: 150
-      - name: "Bourgogne-Franche-Comté"
+      - name: "Bourgogne-Franche-Comte"
         reference_city: "Dijon"
         latitude: 47.3229
         longitude: 5.0375
