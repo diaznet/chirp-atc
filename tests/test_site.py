@@ -29,6 +29,12 @@ def test_every_country_has_a_name_in_every_language(code):
         assert code in I18N[lang]['countries'], "{} missing from site/i18n/{}.json".format(code, lang)
 
 
+@pytest.mark.parametrize("type_", build_site.ALL_TYPES)
+def test_every_collection_has_a_label_in_every_language(type_):
+    for lang in build_site.LANGUAGES:
+        assert type_ in I18N[lang], "{} missing from site/i18n/{}.json".format(type_, lang)
+
+
 @pytest.mark.parametrize("code", REAL_CODES)
 def test_every_country_has_a_flag(code):
     flag = REPO / 'site' / 'flags' / '{}.svg'.format(code.lower())
@@ -103,6 +109,24 @@ def test_country_datasets_skips_missing_files(tmp_path):
     datasets = build_site.country_datasets('XX', '', tmp_path)
     assert [d['type'] for d in datasets] == ['airports']
     assert datasets[0] == {'type': 'airports', 'filename': 'XX_AIRPORTS.CSV', 'channels': 3}
+
+
+def test_country_datasets_country_wide_includes_every_collection(tmp_path):
+    write_csv(tmp_path / 'XX_AIRPORTS.CSV', 1)
+    write_csv(tmp_path / 'XX_MILITARY_AERODROMES.CSV', 2)
+    write_csv(tmp_path / 'XX_CIVIL_HELIPORTS.CSV', 3)
+    datasets = build_site.country_datasets('XX', '', tmp_path)
+    assert {d['type'] for d in datasets} == {'airports', 'military_aerodromes', 'civil_heliports'}
+
+
+def test_country_datasets_area_ignores_non_area_collections(tmp_path):
+    """Even if a military-aerodromes file existed for an area, the site must not list it:
+    build_all.py never generates one, so the filename it would use doesn't exist anyway,
+    but this also guards against country_datasets() widening what it looks for per-area."""
+    write_csv(tmp_path / 'XX_AIRPORTS_ZONE.CSV', 1)
+    write_csv(tmp_path / 'XX_MILITARY_AERODROMES_ZONE.CSV', 2)
+    datasets = build_site.country_datasets('XX', '_Zone', tmp_path)
+    assert {d['type'] for d in datasets} == {'airports'}
 
 
 def test_channel_label_singular_and_plural():

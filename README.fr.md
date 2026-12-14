@@ -38,6 +38,10 @@ La dernière version de chaque fichier est toujours disponible via un lien stabl
 
 Il y a un jeu par pays et un jeu par zone spécifique (voir [ci-dessous](#tableau-des-zones)).
 
+Les aéroports et les espaces aériens sont aussi disponibles par zone. Les aérodromes militaires, les
+héliports militaires et les héliports civils sont uniquement disponibles par pays : les listes de
+chaque pays tiennent dans la mémoire d'une radio sans avoir besoin d'être découpées.
+
 Pour d'autres CSV, faites une pull-request ou ouvrez une issue.
 
 ## Tableau des pays
@@ -176,7 +180,7 @@ grandes par nature, utilisez donc une liste de zone ou filtrez dans CHIRP.
 ## Fonctionnalités
 
 - Extrait les fréquences ATC d'OpenAIP en fonction d'un pays ou d'une région.
-- Permet le filtrage par type de fréquence (aéroports, espaces aériens).
+- Permet le filtrage par type de fréquence (aéroports, espaces aériens, aérodromes militaires, héliports militaires, héliports civils).
 - Prend en charge la spécification d'un centre de recherche (latitude/longitude) et d'un rayon pour une zone géographique ciblée.
 - Produit les données au format `CHIRP-CSV` ou `Console-JSON`.
 - Prend en charge un mode débogage pour le dépannage.
@@ -226,7 +230,8 @@ options:
   -c COUNTRY [COUNTRY ...], --country COUNTRY [COUNTRY ...]
                         ISO alpha-2 country codes.
   -t TYPE [TYPE ...], --type TYPE [TYPE ...]
-                        Types of frequencies. Supported values are 'airports', 'airspaces'. Defaults to all.
+                        Types of frequencies. Supported values are 'airports', 'airspaces', 'military_aerodromes',
+                        'military_heliports', 'civil_heliports'. Defaults to all.
   -l LAT LON, --location LAT LON
                         Latitude and longitude of a search center, to narrow down the output to a specific area.
                         Repeat the option to pair one center with each country.
@@ -246,6 +251,9 @@ options:
 - `-t TYPE [TYPE ...], --type TYPE [TYPE ...]` : Spécifiez le type de fréquences à récupérer. Options :
   - `airports`
   - `airspaces`
+  - `military_aerodromes`
+  - `military_heliports`
+  - `civil_heliports`
   - Par défaut : tous.
 - `-l LAT LON, --location LAT LON` : Affinez les résultats autour d'un point, indiqué par sa latitude et sa longitude. Répétez l'option pour associer un centre de recherche à chaque pays.
 - `-r RADIUS, --radius RADIUS` : Spécifiez le rayon (en kilomètres) autour du centre de recherche. Par défaut : aucun rayon, ou 50 km lorsqu'une position est indiquée.

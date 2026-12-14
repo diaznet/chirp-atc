@@ -38,6 +38,10 @@ Hinweis: Die Daten stammen von OpenAIP, einer von der Community gepflegten Daten
 
 Es gibt einen Satz pro Land und einen Satz pro spezifischem Gebiet (siehe [unten](#gebiets-tabelle)).
 
+Flughäfen und Lufträume gibt es auch pro Gebiet. Militärflugplätze, militärische und zivile
+Hubschrauberlandeplätze gibt es nur landesweit: Die Listen jedes Landes passen ohne Aufteilung in
+den Speicher eines Funkgeräts.
+
 Für weitere CSVs erstellen Sie bitte einen Pull-Request oder eröffnen Sie ein Issue.
 
 ## Länder-Tabelle
@@ -176,7 +180,7 @@ eine Gebietsliste oder filtern Sie in CHIRP.
 ## Funktionen
 
 - Extrahiert ATC-Frequenzen aus OpenAIP basierend auf Land oder Region.
-- Ermöglicht Filterung nach Frequenztyp (Flughäfen, Lufträume).
+- Ermöglicht Filterung nach Frequenztyp (Flughäfen, Lufträume, Militärflugplätze, militärische und zivile Hubschrauberlandeplätze).
 - Unterstützt die Angabe eines Suchmittelpunkts (Breiten-/Längengrad) und eines Radius für ein gezieltes geografisches Gebiet.
 - Gibt Daten im Format `CHIRP-CSV` oder `Console-JSON` aus.
 - Unterstützt einen Debug-Modus zur Fehlersuche.
@@ -226,7 +230,8 @@ options:
   -c COUNTRY [COUNTRY ...], --country COUNTRY [COUNTRY ...]
                         ISO alpha-2 country codes.
   -t TYPE [TYPE ...], --type TYPE [TYPE ...]
-                        Types of frequencies. Supported values are 'airports', 'airspaces'. Defaults to all.
+                        Types of frequencies. Supported values are 'airports', 'airspaces', 'military_aerodromes',
+                        'military_heliports', 'civil_heliports'. Defaults to all.
   -l LAT LON, --location LAT LON
                         Latitude and longitude of a search center, to narrow down the output to a specific area.
                         Repeat the option to pair one center with each country.
@@ -246,6 +251,9 @@ options:
 - `-t TYPE [TYPE ...], --type TYPE [TYPE ...]`: Geben Sie den Frequenztyp an. Optionen:
   - `airports`
   - `airspaces`
+  - `military_aerodromes`
+  - `military_heliports`
+  - `civil_heliports`
   - Standard: alle.
 - `-l LAT LON, --location LAT LON`: Ergebnisse auf ein Gebiet um einen Punkt eingrenzen, angegeben als Breiten- und Längengrad. Option wiederholen, um je einen Suchmittelpunkt pro Land anzugeben.
 - `-r RADIUS, --radius RADIUS`: Radius (in Kilometern) um den Suchmittelpunkt angeben. Standard: kein Radius, bzw. 50 km, wenn eine Position angegeben ist.

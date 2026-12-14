@@ -22,14 +22,17 @@ import html
 import json
 import shutil
 from pathlib import Path
+from typing import get_args
 
 import yaml
 
-from build_all import area_suffix
+from build_all import AREA_TYPES, area_suffix
 from chirp_model import csv_filename
+from openaip_frequencies.openaipfrequencies import OpenAIPFrequencies
 
 SITE_DIR = Path(__file__).resolve().parent / 'site'
 LANGUAGES = ('en', 'fr', 'de')
+ALL_TYPES = get_args(OpenAIPFrequencies.get_supported_types())
 RELEASE_BASE_URL = 'https://github.com/diaznet/chirp-atc/releases/latest/download'
 RELEASE_TAG_URL = 'https://github.com/diaznet/chirp-atc/releases/tag'
 
@@ -49,10 +52,11 @@ def count_channels(path: Path) -> int:
 def country_datasets(country_code: str, suffix: str, dist_dir: Path) -> list:
     """
     [{'type', 'filename', 'channels'}] for a country or area (suffix '' for
-    the country-wide list), limited to files that exist in dist_dir.
+    the country-wide list), limited to files that exist in dist_dir. Areas
+    only ever get AREA_TYPES; every other type is country-wide only.
     """
     datasets = []
-    for type_ in ('airports', 'airspaces'):
+    for type_ in (ALL_TYPES if not suffix else AREA_TYPES):
         filename = csv_filename(country_code, type_, suffix)
         path = dist_dir / filename
         if path.exists():
@@ -218,9 +222,8 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
     of the heavier files is needed.
     """
     client_i18n = json.dumps({
-        key: i18n[key] for key in ('countries', 'airports', 'airspaces',
-                                   'channel_singular', 'channel_plural', 'whole_country',
-                                   'toggle_circles')
+        key: i18n[key] for key in (('countries', 'channel_singular', 'channel_plural',
+                                    'whole_country', 'toggle_circles') + ALL_TYPES)
     })
     return """<!doctype html>
 <html lang="{html_lang}">
@@ -272,7 +275,7 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
 
   function datasetListHtml(datasets) {{
     return '<ul>' + datasets.map(function (ds) {{
-      var label = ds.type === 'airports' ? I18N.airports : I18N.airspaces;
+      var label = I18N[ds.type] || ds.type;
       var url = RELEASE_BASE_URL + '/' + ds.filename;
       return '<li><a href="' + url + '">' + label + '</a> &middot; ' + channelLabel(ds.channels) + '</li>';
     }}).join('') + '</ul>';

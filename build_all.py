@@ -10,6 +10,10 @@ An area list that exceeds the radio's memory is a failure, not a warning:
 such a file cannot be loaded as-is, so the area needs a smaller radius or a
 split. Country-wide lists are exempt, they are expected to be too large.
 
+Areas only ever build AREA_TYPES (airports, airspaces); every other supported
+type (military aerodromes, military/civil heliports) is country-wide only,
+since all of them fit the radio's memory even for the busiest country.
+
 Exits non-zero if any file could not be generated, so CI never publishes a
 partial release.
 """
@@ -25,6 +29,8 @@ from loguru import logger
 from chirp_model import csv_filename, write_chirp_csv
 from openaip_frequencies.consts import Consts
 from openaip_frequencies.openaipfrequencies import OpenAIPFrequencies
+
+AREA_TYPES = ('airports', 'airspaces')
 
 
 def area_suffix(area: dict) -> str:
@@ -90,7 +96,8 @@ def build(areas_file: Path, output_dir: Path, types: list, only: list = None) ->
                 logger.error("{}: cannot locate area: {}".format(label, e))
                 failures.append('{} (location)'.format(label))
                 continue
-            for type_ in types:
+            job_types = types if not suffix else [t for t in types if t in AREA_TYPES]
+            for type_ in job_types:
                 filename = csv_filename(country_code, type_, suffix)
                 try:
                     frequencies = source.get_frequencies(type_)
@@ -130,6 +137,10 @@ def report(areas_file: Path, types: list, only: list = None, max_listed: int = 2
             whole_country = OpenAIPFrequencies(country_code).get_frequencies(type_)
             print("  {}: {} channels country-wide (limit per area: {})".format(
                 type_, len(whole_country), Consts.CHIRP_MAX_CHANNELS))
+
+            # Areas never build anything but AREA_TYPES, so coverage is meaningless here.
+            if type_ not in AREA_TYPES:
+                continue
 
             covered = set()
             for area in areas:

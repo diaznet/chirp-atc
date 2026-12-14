@@ -8,7 +8,8 @@ class Consts():
     Attributes:
         DEFAULT_RADIUS (float): Default search radius in kilometers.
         OEAIP_EXPORTS_BASE_URL (str): Base URL of OpenAIP's public export storage.
-        OEAIP_SUPPORTED_TYPES (Literal): Supported object types, limited to 'airports' and 'airspaces'.
+        OEAIP_SUPPORTED_TYPES (Literal): Supported object types: 'airports', 'airspaces',
+            'military_aerodromes', 'military_heliports', 'civil_heliports'.
         OEAIP_TYPES_MAPPING (dict): Mapping of general object types to OpenAIP-specific type codes.
         OEAIP_FILENAME_FORMAT (str): Format string for the export filenames.
         OEAIP_ENABLED_AIRPORT_TYPES (dict): Dictionary specifying enabled airport and airspace types.
@@ -22,10 +23,16 @@ class Consts():
     HTTP_RETRIES: int = 3                    # Attempts per export download
     HTTP_RETRY_BACKOFF: float = 5            # Seconds before 1st retry, doubled each retry
     CHIRP_MAX_CHANNELS: int = 200            # Memory channels on Quansheng UV-K5 class radios
-    OEAIP_SUPPORTED_TYPES = Literal["airports", "airspaces"]          # Supported Object types
+    OEAIP_SUPPORTED_TYPES = Literal["airports", "airspaces", "military_aerodromes",
+                                    "military_heliports", "civil_heliports"]
     OEAIP_TYPES_MAPPING: dict = {                                         # Corresponding types in OpenAIP
         "airports": "apt",
         "airspaces": "asp",
+        # The three collections below are airport-type subsets, not separate OpenAIP
+        # exports: they share the "apt" file already downloaded for "airports".
+        "military_aerodromes": "apt",
+        "military_heliports": "apt",
+        "civil_heliports": "apt",
     }
     OEAIP_FILENAME_FORMAT:  str = "{country_code}_{type_code}.json"         # Export file format
     OEAIP_ENABLED_AIRPORT_TYPES: dict = {
@@ -46,6 +53,9 @@ class Consts():
         #   12: Agricultural Landing Strip
         #   13: Altiport
         "airports": [0, 2, 3, 9, 13],
+        "military_aerodromes": [5],
+        "military_heliports": [4],
+        "civil_heliports": [7],
         # Selected Airspace types
         #   0: Other
         #   1: Restricted
