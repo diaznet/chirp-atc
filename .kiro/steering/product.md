@@ -14,7 +14,7 @@ Generate CHIRP-compatible CSV memory files for Quansheng radios containing ATC (
 ## Target Users
 - Aviation enthusiasts with Quansheng radios wanting to monitor ATC frequencies
 - Pilots using handheld radios for situational awareness
-- Users in Switzerland, France, Great Britain, and Belgium (currently supported areas)
+- Users in Great Britain, Switzerland, France, Belgium and Austria (currently supported countries)
 
 ## Value Proposition
 Eliminates manual frequency lookup and entry — automatically produces radio-ready memory files with correct RF frequencies (not just channel designators) for the user's geographic area.

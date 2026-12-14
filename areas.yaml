@@ -187,3 +187,5 @@ countries:
         latitude: 50.8469
         longitude: 4.3667
         radius: 100
+  - name: "Austria"
+    country_code: "AT"

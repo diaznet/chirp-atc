@@ -43,12 +43,13 @@ For more CSVs, pull-request or open an issue.
 One set of CSVs is generated per country below. A country-wide list usually holds more
 channels than a radio can store, so use an area list where one exists, or filter in CHIRP.
 
-| Country       | Code | Area lists |
-|---------------|------|------------|
-| Great Britain | GB   | 9          |
-| Switzerland   | CH   | 10         |
-| France        | FR   | 15         |
-| Belgium       | BE   | 1          |
+| Country       | Code | Area lists        |
+|---------------|------|-------------------|
+| Great Britain | GB   | 9                 |
+| Switzerland   | CH   | 10                |
+| France        | FR   | 15                |
+| Belgium       | BE   | 1                 |
+| Austria       | AT   | country file only |
 
 ## Areas Table
 
