@@ -191,3 +191,5 @@ countries:
     country_code: "AT"
   - name: "Ireland"
     country_code: "IE"
+  - name: "Portugal"
+    country_code: "PT"

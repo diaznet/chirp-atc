@@ -52,6 +52,7 @@ ou filtrez dans CHIRP.
 | Belgique        | BE   | 1                 |
 | Autriche        | AT   | country file only |
 | Irlande         | IE   | country file only |
+| Portugal        | PT   | country file only |
 
 ## Tableau des zones
 
