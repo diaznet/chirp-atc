@@ -98,6 +98,18 @@ def dataset_link(dataset: dict, i18n: dict) -> str:
         html.escape(url), html.escape(label), channel_label(dataset['channels'], i18n))
 
 
+def visible_countries(countries: list) -> list:
+    """Countries with at least one dataset or area to show (always all of them, in practice)."""
+    return [c for c in countries if c['datasets'] or c['areas']]
+
+
+def render_quick_links(countries: list, i18n: dict) -> str:
+    """Jump links to each country's tile by its code, e.g. 'AT | BE | CH'."""
+    links = ['<a href="#{0}">{0}</a>'.format(c['code']) for c in visible_countries(countries)]
+    return '<nav class="quick-links" aria-label="{}">{}</nav>'.format(
+        html.escape(i18n['jump_to_country']), ' | '.join(links))
+
+
 def render_tile(country: dict, i18n: dict, base_path: str) -> str:
     code = country['code']
     name = i18n['countries'][code]
@@ -150,7 +162,7 @@ def render_nav(current_lang: str, i18n_by_lang: dict, base_path: str, page: str 
 
 
 def render_index_html(countries: list, i18n: dict, i18n_by_lang: dict, base_path: str, release_tag: str) -> str:
-    tiles = '\n'.join(render_tile(c, i18n, base_path) for c in countries if c['datasets'] or c['areas'])
+    tiles = '\n'.join(render_tile(c, i18n, base_path) for c in visible_countries(countries))
     return """<!doctype html>
 <html lang="{html_lang}">
 <head>
@@ -169,6 +181,7 @@ def render_index_html(countries: list, i18n: dict, i18n_by_lang: dict, base_path
   {cycle_badge}
   <p class="intro">{intro}</p>
   <p class="page-switch"><a href="{map_url}">{switch_to_map}</a></p>
+  {quick_links}
 </header>
 <main>
   <div class="grid">
@@ -187,6 +200,7 @@ def render_index_html(countries: list, i18n: dict, i18n_by_lang: dict, base_path
         nav=render_nav(i18n['lang'], i18n_by_lang, base_path),
         back=html.escape(i18n['back_to_project']),
         heading=html.escape(i18n['heading']),
+        quick_links=render_quick_links(countries, i18n),
         cycle_badge=render_cycle_badge(i18n, release_tag),
         intro=html.escape(i18n['intro']),
         map_url=html.escape(lang_url(i18n['lang'], base_path, 'map.html')),
