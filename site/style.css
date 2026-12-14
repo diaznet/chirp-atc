@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+  --border: #d0d7de;
+  --muted: #57606a;
+  --link: #0969da;
+  --bg-tile: #f6f8fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+  line-height: 1.5;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+.top-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.lang-switch a {
+  margin-left: 0.5rem;
+}
+.lang-switch a:first-child {
+  margin-left: 0;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 60em;
+}
+
+.page-switch {
+  font-size: 1rem;
+  margin: 1rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.tile {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  background: var(--bg-tile);
+}
+
+.tile h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.flag {
+  width: 24px;
+  height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  object-fit: cover;
+  flex: none;
+}
+
+.code {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.85em;
+}
+
+.tile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tile > ul {
+  margin-bottom: 0.5rem;
+}
+
+.tile li {
+  padding: 0.15rem 0;
+}
+
+.tile h3 {
+  font-size: 0.95rem;
+  margin: 0.75rem 0 0.25rem;
+  color: var(--muted);
+}
+
+.areas > li {
+  margin-bottom: 0.4rem;
+}
+
+.areas .area-name {
+  font-weight: 600;
+}
+
+.areas .ref-city {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.9em;
+}
+
+.areas ul {
+  margin-left: 0.75rem;
+}
+
+.channels {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--link);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --border: #30363d;
+    --bg-tile: #161b22;
+    --link: #58a6ff;
+  }
+}
