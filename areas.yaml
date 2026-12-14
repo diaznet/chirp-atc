@@ -189,3 +189,5 @@ countries:
         radius: 100
   - name: "Austria"
     country_code: "AT"
+  - name: "Ireland"
+    country_code: "IE"
