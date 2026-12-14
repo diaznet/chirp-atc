@@ -53,6 +53,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Österreich     | AT   | country file only |
 | Irland         | IE   | country file only |
 | Portugal       | PT   | country file only |
+| Luxemburg      | LU   | country file only |
 
 ## Gebiets-Tabelle
 
