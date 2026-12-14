@@ -305,6 +305,17 @@ countries:
         latitude: 52.4949
         longitude: -1.8518
         radius: 150
+      - name: "East Anglia"
+        reference_city: "Norwich"
+        latitude: 52.6309
+        longitude: 1.2974
+        radius: 80
+      - name: "Northern Ireland"
+        reference_city: "Belfast"
+        latitude: 54.5973
+        longitude: -5.9301
+        # Reaches Enniskillen in the west.
+        radius: 120
       - name: "North East England"
         reference_city: "Newcastle upon Tyne"
         latitude: 54.9738
@@ -325,11 +336,28 @@ countries:
         latitude: 57.1482
         longitude: -2.0928
         radius: 150
+      - name: "Scotland Highlands and Islands"
+        reference_city: "Inverness"
+        latitude: 57.4778
+        longitude: -4.2247
+        # Reaches Barra in the Outer Hebrides.
+        radius: 210
+      - name: "Shetland"
+        reference_city: "Lerwick"
+        latitude: 60.1552
+        longitude: -1.1465
+        radius: 80
       - name: "South West England"
         reference_city: "Bristol"
         latitude: 51.4538
         longitude: -2.5973
         radius: 150
+      - name: "Cornwall"
+        reference_city: "Truro"
+        latitude: 50.2632
+        longitude: -5.0510
+        # Reaches the Isles of Scilly.
+        radius: 100
       - name: "Wales"
         reference_city: "Cardiff"
         latitude: 51.4817
