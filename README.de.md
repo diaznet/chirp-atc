@@ -57,6 +57,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Niederlande    | NL   | country file only |
 | Spanien        | ES   | 14                |
 | Italien        | IT   | 11                |
+| Deutschland    | DE   | 19                |
 
 ## Gebiets-Tabelle
 
@@ -128,6 +129,25 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 | Italien        | Calabria-Basilicata        | 38.9650, 16.2600       | 150         | Lamezia Terme       |
 | Italien        | Sicilia                    | 37.5667, 14.2667       | 280         | Enna                |
 | Italien        | Sardegna                   | 39.9000, 9.1000        | 180         | Oristano            |
+| Deutschland    | Schleswig-Holstein-Hamburg | 53.5511, 9.9937        | 120         | Hamburg             |
+| Deutschland    | Nordfriesland              | 54.4858, 9.0506        | 90          | Husum               |
+| Deutschland    | Mecklenburg-Vorpommern     | 54.0924, 12.0991       | 150         | Rostock             |
+| Deutschland    | Berlin-Brandenburg         | 52.5200, 13.4050       | 120         | Berlin              |
+| Deutschland    | Niedersachsen              | 52.3759, 9.7320        | 120         | Hannover            |
+| Deutschland    | Weser-Ems                  | 53.1435, 8.2146        | 120         | Oldenburg           |
+| Deutschland    | Nordrhein-Westfalen        | 51.2277, 6.7735        | 120         | Düsseldorf          |
+| Deutschland    | Sachsen-Thueringen         | 51.3397, 12.3731       | 120         | Leipzig             |
+| Deutschland    | Sachsen-Ost                | 51.0504, 13.7373       | 120         | Dresden             |
+| Deutschland    | Thueringen                 | 50.9848, 11.0299       | 120         | Erfurt              |
+| Deutschland    | Nordhessen                 | 51.3127, 9.4797        | 120         | Kassel              |
+| Deutschland    | Hessen                     | 50.1109, 8.6821        | 120         | Frankfurt           |
+| Deutschland    | Rheinland-Pfalz-Saarland   | 49.9929, 8.2473        | 150         | Mainz               |
+| Deutschland    | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120         | Stuttgart           |
+| Deutschland    | Bayern-Nord                | 49.4521, 11.0767       | 120         | Nürnberg            |
+| Deutschland    | Bayern-Sued                | 48.1351, 11.5820       | 120         | München             |
+| Deutschland    | Niederbayern               | 48.8333, 12.9667       | 120         | Deggendorf          |
+| Deutschland    | Bodensee-Allgaeu           | 47.6500, 9.4800        | 110         | Friedrichshafen     |
+| Deutschland    | Suedbaden                  | 47.9990, 7.8421        | 110         | Freiburg            |
 
 # get_frequencies.py
 

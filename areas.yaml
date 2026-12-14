@@ -197,6 +197,108 @@ countries:
     country_code: "LU"
   - name: "Netherlands"
     country_code: "NL"
+  - name: "Germany"
+    country_code: "DE"
+    areas:
+      - name: "Schleswig-Holstein-Hamburg"
+        reference_city: "Hamburg"
+        latitude: 53.5511
+        longitude: 9.9937
+        radius: 120
+      - name: "Nordfriesland"
+        reference_city: "Husum"
+        latitude: 54.4858
+        longitude: 9.0506
+        # Sylt, Foehr and the Danish border; too far north for Hamburg's area.
+        radius: 90
+      - name: "Mecklenburg-Vorpommern"
+        reference_city: "Rostock"
+        latitude: 54.0924
+        longitude: 12.0991
+        # Reaches Usedom (Heringsdorf) on the Baltic coast.
+        radius: 150
+      - name: "Berlin-Brandenburg"
+        reference_city: "Berlin"
+        latitude: 52.5200
+        longitude: 13.4050
+        radius: 120
+      - name: "Niedersachsen"
+        reference_city: "Hannover"
+        latitude: 52.3759
+        longitude: 9.7320
+        radius: 120
+      - name: "Weser-Ems"
+        reference_city: "Oldenburg"
+        latitude: 53.1435
+        longitude: 8.2146
+        # Covers East Frisia, its islands and the Osnabrueck area.
+        radius: 120
+      - name: "Nordrhein-Westfalen"
+        reference_city: "Düsseldorf"
+        latitude: 51.2277
+        longitude: 6.7735
+        radius: 120
+      - name: "Sachsen-Thueringen"
+        reference_city: "Leipzig"
+        latitude: 51.3397
+        longitude: 12.3731
+        radius: 120
+      - name: "Sachsen-Ost"
+        reference_city: "Dresden"
+        latitude: 51.0504
+        longitude: 13.7373
+        radius: 120
+      - name: "Thueringen"
+        reference_city: "Erfurt"
+        latitude: 50.9848
+        longitude: 11.0299
+        radius: 120
+      - name: "Nordhessen"
+        reference_city: "Kassel"
+        latitude: 51.3127
+        longitude: 9.4797
+        radius: 120
+      - name: "Hessen"
+        reference_city: "Frankfurt"
+        latitude: 50.1109
+        longitude: 8.6821
+        radius: 120
+      - name: "Rheinland-Pfalz-Saarland"
+        reference_city: "Mainz"
+        latitude: 49.9929
+        longitude: 8.2473
+        # Reaches the Eifel (Bitburg) and the Saar (Saarlouis).
+        radius: 150
+      - name: "Baden-Wuerttemberg"
+        reference_city: "Stuttgart"
+        latitude: 48.7758
+        longitude: 9.1829
+        radius: 120
+      - name: "Bayern-Nord"
+        reference_city: "Nürnberg"
+        latitude: 49.4521
+        longitude: 11.0767
+        radius: 120
+      - name: "Bayern-Sued"
+        reference_city: "München"
+        latitude: 48.1351
+        longitude: 11.5820
+        radius: 120
+      - name: "Niederbayern"
+        reference_city: "Deggendorf"
+        latitude: 48.8333
+        longitude: 12.9667
+        radius: 120
+      - name: "Bodensee-Allgaeu"
+        reference_city: "Friedrichshafen"
+        latitude: 47.6500
+        longitude: 9.4800
+        radius: 110
+      - name: "Suedbaden"
+        reference_city: "Freiburg"
+        latitude: 47.9990
+        longitude: 7.8421
+        radius: 110
   - name: "Italy"
     country_code: "IT"
     areas:
