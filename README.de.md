@@ -14,6 +14,7 @@ Dieses Repository generiert CHIRP-Speicherdateien zum Laden in Ihr Quansheng-Fun
 # Inhaltsverzeichnis
 
 - [Generierte CSVs](#generierte-csvs)
+    - [Länder-Tabelle](#länder-tabelle)
     - [Gebiets-Tabelle](#gebiets-tabelle)
 - [get_frequencies.py](#get_frequenciespy)
     - [Funktionen](#funktionen)
@@ -37,9 +38,24 @@ Es gibt einen Satz pro Land und einen Satz pro spezifischem Gebiet (siehe [unten
 
 Für weitere CSVs erstellen Sie bitte einen Pull-Request oder eröffnen Sie ein Issue.
 
+## Länder-Tabelle
+
+Für jedes der folgenden Länder wird ein Satz CSVs erzeugt. Eine landesweite Liste enthält
+meist mehr Kanäle, als ein Funkgerät speichern kann: Verwenden Sie nach Möglichkeit eine
+Gebietsliste oder filtern Sie in CHIRP.
+
+| Land           | Code | Gebietslisten |
+|----------------|------|---------------|
+| Großbritannien | GB   | 9             |
+| Schweiz        | CH   | 10            |
+| Frankreich     | FR   | 15            |
+| Belgien        | BE   | 1             |
+
 ## Gebiets-Tabelle
 
 Da ältere Quansheng-Funkgeräte nur etwa 200 Frequenzen im Speicher verwalten können, habe ich kleinere, gebietsspezifische Listen erstellt.
+
+Jede Gebietsliste wird beim Build geprüft und lässt den Build fehlschlagen, wenn sie die 200 Speicherkanäle des Funkgeräts überschreitet.
 
 Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 

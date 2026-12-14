@@ -14,6 +14,7 @@ Ce dépôt a pour but de générer des fichiers mémoire CHIRP à charger dans v
 # Table des matières
 
 - [CSV générés](#csv-générés)
+    - [Tableau des pays](#tableau-des-pays)
     - [Tableau des zones](#tableau-des-zones)
 - [get_frequencies.py](#get_frequenciespy)
     - [Fonctionnalités](#fonctionnalités)
@@ -37,9 +38,24 @@ Il y a un jeu par pays et un jeu par zone spécifique (voir [ci-dessous](#tablea
 
 Pour d'autres CSV, faites une pull-request ou ouvrez une issue.
 
+## Tableau des pays
+
+Un jeu de CSV est généré pour chacun des pays ci-dessous. Une liste couvrant tout un pays
+dépasse généralement la mémoire d'une radio : utilisez une liste de zone lorsqu'elle existe,
+ou filtrez dans CHIRP.
+
+| Pays            | Code | Listes de zones |
+|-----------------|------|-----------------|
+| Grande-Bretagne | GB   | 9               |
+| Suisse          | CH   | 10              |
+| France          | FR   | 15              |
+| Belgique        | BE   | 1               |
+
 ## Tableau des zones
 
 Étant donné que les anciens Quansheng ne peuvent gérer qu'environ 200 fréquences en mémoire, j'ai créé des listes plus petites, spécifiques à chaque zone.
+
+Chaque liste de zone est vérifiée lors de la génération et fait échouer le build si elle dépasse les 200 canaux de la mémoire de la radio.
 
 Le tableau suivant représente les CSV spécifiques aux zones actuellement générés :
 

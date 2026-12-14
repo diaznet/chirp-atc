@@ -26,6 +26,10 @@ python get_frequencies.py -c GB -o Console-JSON -d
 
 # Help
 python get_frequencies.py -h
+
+# Build one country, or report how its areas cover it (no files written)
+python build_all.py --country DE --output-dir dist
+python build_all.py --country DE --report
 ```
 
 ## Output Formats
