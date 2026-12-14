@@ -13,6 +13,7 @@
   "map_page_title": "chirp-atc — Choose on a map",
   "map_heading": "Choose on a map",
   "map_intro": "Click a country for its files. Click a pin for the files of just that area.",
+  "toggle_circles": "Area circles",
   "whole_country": "Whole country",
   "areas_heading": "Areas",
   "airports": "Airports",

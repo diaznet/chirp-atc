@@ -219,7 +219,8 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
     """
     client_i18n = json.dumps({
         key: i18n[key] for key in ('countries', 'airports', 'airspaces',
-                                   'channel_singular', 'channel_plural', 'whole_country')
+                                   'channel_singular', 'channel_plural', 'whole_country',
+                                   'toggle_circles')
     })
     return """<!doctype html>
 <html lang="{html_lang}">
@@ -286,11 +287,36 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
     return '<strong>' + area.name + '</strong> (' + area.reference_city + ')' + datasetListHtml(area.datasets);
   }}
 
+  var CIRCLE_STYLE = {{ color: '#d6336c', weight: 1, fillOpacity: 0.05 }};
+  var CIRCLE_HOVER_STYLE = {{ color: '#d6336c', weight: 3, fillOpacity: 0.3 }};
+
   var map = L.map('map', {{ minZoom: 3, maxZoom: 19 }}).setView([50, 9], 4);
   L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }}).addTo(map);
+
+  // On by default; the toggle control below can hide it. Pins are added
+  // straight to the map, not to this group, so they stay visible either way.
+  var circleGroup = L.layerGroup().addTo(map);
+
+  var ToggleCirclesControl = L.Control.extend({{
+    options: {{ position: 'topright' }},
+    onAdd: function () {{
+      var div = L.DomUtil.create('div', 'leaflet-bar map-toggle');
+      var label = L.DomUtil.create('label', '', div);
+      var checkbox = L.DomUtil.create('input', '', label);
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      label.appendChild(document.createTextNode(' ' + I18N.toggle_circles));
+      L.DomEvent.disableClickPropagation(div);
+      checkbox.addEventListener('change', function () {{
+        if (checkbox.checked) {{ map.addLayer(circleGroup); }} else {{ map.removeLayer(circleGroup); }}
+      }});
+      return div;
+    }}
+  }});
+  map.addControl(new ToggleCirclesControl());
 
   Promise.all([
     fetch(BASE_PATH + '/data.json').then(function (r) {{ return r.json(); }}),
@@ -315,13 +341,14 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
 
     data.countries.forEach(function (country) {{
       country.areas.forEach(function (area) {{
-        L.circle([area.latitude, area.longitude], {{
-          radius: area.radius_km * 1000,
-          color: '#d6336c', weight: 1, fillOpacity: 0.05, interactive: false
-        }}).addTo(map);
+        var circle = L.circle([area.latitude, area.longitude], Object.assign(
+          {{ radius: area.radius_km * 1000, interactive: false }}, CIRCLE_STYLE));
+        circleGroup.addLayer(circle);
         L.marker([area.latitude, area.longitude], {{ icon: areaIcon }})
           .bindTooltip(area.name)
           .bindPopup(areaPopupHtml(area))
+          .on('mouseover', function () {{ circle.setStyle(CIRCLE_HOVER_STYLE); circle.bringToFront(); }})
+          .on('mouseout', function () {{ circle.setStyle(CIRCLE_STYLE); }})
           .addTo(map);
       }});
     }});
