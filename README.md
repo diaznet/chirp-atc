@@ -54,6 +54,7 @@ channels than a radio can store, so use an area list where one exists, or filter
 | Portugal      | PT   | country file only |
 | Luxembourg    | LU   | country file only |
 | Netherlands   | NL   | country file only |
+| Spain         | ES   | 14                |
 
 ## Areas Table
 
@@ -100,6 +101,20 @@ The following table represents the currently areas-specific generated CSVs:
 | Great Britain | Scotland Central Belt      | 55.8612, -4.2502       | 150         | Glasgow             |
 | Great Britain | Scotland North             | 57.1482, -2.0928       | 150         | Aberdeen            |
 | Belgium       | Belgium                    | 50.8469, 4.3667        | 100         | Brussels            |
+| Spain         | Madrid-Centro              | 40.4168, -3.7038       | 200         | Madrid              |
+| Spain         | Cataluna                   | 41.3874, 2.1686        | 150         | Barcelona           |
+| Spain         | Levante                    | 39.4699, -0.3763       | 150         | Valencia            |
+| Spain         | Andalucia Occidental       | 37.3891, -5.9845       | 150         | Sevilla             |
+| Spain         | Andalucia Oriental         | 36.7213, -4.4214       | 220         | Málaga              |
+| Spain         | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150         | Bilbao              |
+| Spain         | Galicia                    | 43.3623, -8.4115       | 150         | A Coruña            |
+| Spain         | Aragon-Navarra             | 41.6488, -0.8891       | 150         | Zaragoza            |
+| Spain         | Baleares                   | 39.5696, 2.6502        | 150         | Palma               |
+| Spain         | Murcia-Almeria             | 37.9922, -1.1307       | 150         | Murcia              |
+| Spain         | Castilla y Leon            | 41.6523, -4.7245       | 150         | Valladolid          |
+| Spain         | Asturias-Leon              | 43.3619, -5.8494       | 150         | Oviedo              |
+| Spain         | Extremadura                | 38.9165, -6.3436       | 150         | Mérida              |
+| Spain         | Canarias                   | 28.3000, -15.9000      | 250         | Las Palmas          |
 
 # get_frequencies.py
 

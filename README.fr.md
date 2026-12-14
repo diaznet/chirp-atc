@@ -55,6 +55,7 @@ ou filtrez dans CHIRP.
 | Portugal        | PT   | country file only |
 | Luxembourg      | LU   | country file only |
 | Pays-Bas        | NL   | country file only |
+| Espagne         | ES   | 14                |
 
 ## Tableau des zones
 
@@ -101,6 +102,20 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Grande-Bretagne | Scotland Central Belt      | 55.8612, -4.2502       | 150        | Glasgow             |
 | Grande-Bretagne | Scotland North             | 57.1482, -2.0928       | 150        | Aberdeen            |
 | Belgique        | Belgium                    | 50.8469, 4.3667        | 100        | Bruxelles           |
+| Espagne         | Madrid-Centro              | 40.4168, -3.7038       | 200        | Madrid              |
+| Espagne         | Cataluna                   | 41.3874, 2.1686        | 150        | Barcelone           |
+| Espagne         | Levante                    | 39.4699, -0.3763       | 150        | Valence             |
+| Espagne         | Andalucia Occidental       | 37.3891, -5.9845       | 150        | Séville             |
+| Espagne         | Andalucia Oriental         | 36.7213, -4.4214       | 220        | Málaga              |
+| Espagne         | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150        | Bilbao              |
+| Espagne         | Galicia                    | 43.3623, -8.4115       | 150        | La Corogne          |
+| Espagne         | Aragon-Navarra             | 41.6488, -0.8891       | 150        | Saragosse           |
+| Espagne         | Baleares                   | 39.5696, 2.6502        | 150        | Palma               |
+| Espagne         | Murcia-Almeria             | 37.9922, -1.1307       | 150        | Murcie              |
+| Espagne         | Castilla y Leon            | 41.6523, -4.7245       | 150        | Valladolid          |
+| Espagne         | Asturias-Leon              | 43.3619, -5.8494       | 150        | Oviedo              |
+| Espagne         | Extremadura                | 38.9165, -6.3436       | 150        | Mérida              |
+| Espagne         | Canarias                   | 28.3000, -15.9000      | 250        | Las Palmas          |
 
 # get_frequencies.py
 
