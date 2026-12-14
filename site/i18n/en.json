@@ -1,0 +1,30 @@
+{
+  "lang": "en",
+  "html_lang": "en",
+  "nav_langs": {"en": "English", "fr": "Français", "de": "Deutsch"},
+  "page_title": "chirp-atc — Download CHIRP files",
+  "heading": "Download CHIRP files",
+  "intro": "Pick a country below for its CHIRP memory files. Links always point to the latest release.",
+  "back_to_project": "← Back to the project",
+  "whole_country": "Whole country",
+  "areas_heading": "Areas",
+  "airports": "Airports",
+  "airspaces": "Airspaces",
+  "channel_singular": "channel",
+  "channel_plural": "channels",
+  "footer": "Data from OpenAIP, a community-maintained database. Files are regenerated every AIRAC cycle ({tag}).",
+  "countries": {
+    "AT": "Austria",
+    "BE": "Belgium",
+    "CH": "Switzerland",
+    "DE": "Germany",
+    "ES": "Spain",
+    "FR": "France",
+    "GB": "Great Britain",
+    "IE": "Ireland",
+    "IT": "Italy",
+    "LU": "Luxembourg",
+    "NL": "Netherlands",
+    "PT": "Portugal"
+  }
+}

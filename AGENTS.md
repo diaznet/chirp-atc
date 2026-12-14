@@ -20,7 +20,8 @@ the build, so it costs one download and answers what the build will do.
    is no geocoding anywhere in this project, by design: areas carry fixed coordinates so
    CI never depends on a geocoding service.
 4. Update the Countries and Areas tables in all three READMEs, and this file's country
-   count if you state one.
+   count if you state one. Add the country's name to `site/i18n/{en,fr,de}.json` and a
+   `site/flags/{cc}.svg` (see "Download site" below).
 5. `python -m pytest -q`, then `python build_all.py --country <CC>` must exit 0.
 
 ## Rules that bite
@@ -87,6 +88,25 @@ already has a release.
 The release carries one set per country plus one per area. Assets that are no longer
 generated get deleted on each update, which is why asset names must match local filenames
 exactly.
+
+## Download site (GitHub Pages)
+
+`build_site.py` turns `areas.yaml` plus whatever `build_all.py` wrote to `dist/` into the
+static site at <https://diaznet.github.io/chirp-atc/>, in English (root), French (`/fr/`)
+and German (`/de/`). It never reads the network itself: a dataset is only listed when its
+CSV exists in `dist/`, so the site can't link to a file `build_all.py` skipped for having
+no frequencies, and the two builds can't drift apart. Pages deploys only when the workflow
+publishes a release (push to `main`, or a new AIRAC cycle), from the same `dist/` the
+release itself was built from; other branches get `_site` as a workflow artifact only.
+
+Source lives in `site/`: `i18n/{en,fr,de}.json` for every page string and country name,
+`flags/*.svg` (flag-icons, MIT, see `site/flags/LICENSE`), `style.css`. Adding a country
+needs an entry in all three `i18n/*.json` files and a `site/flags/{cc}.svg`;
+`tests/test_site.py` fails fast on either gap, parametrized over the real `areas.yaml`.
+
+Site links are absolute (`/chirp-atc/...`), matching how GitHub Pages serves a project
+site, not a user/org one. That means `file://` won't load them correctly; preview with
+`python -m http.server` from inside the output directory instead.
 
 <!-- trail:start -->
 ## Trail — repo context graph
