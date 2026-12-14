@@ -56,6 +56,7 @@ channels than a radio can store, so use an area list where one exists, or filter
 | Netherlands   | NL   | country file only |
 | Spain         | ES   | 14                |
 | Italy         | IT   | 11                |
+| Germany       | DE   | 19                |
 
 ## Areas Table
 
@@ -127,6 +128,25 @@ The following table represents the currently areas-specific generated CSVs:
 | Italy         | Calabria-Basilicata        | 38.9650, 16.2600       | 150         | Lamezia Terme       |
 | Italy         | Sicilia                    | 37.5667, 14.2667       | 280         | Enna                |
 | Italy         | Sardegna                   | 39.9000, 9.1000        | 180         | Oristano            |
+| Germany       | Schleswig-Holstein-Hamburg | 53.5511, 9.9937        | 120         | Hamburg             |
+| Germany       | Nordfriesland              | 54.4858, 9.0506        | 90          | Husum               |
+| Germany       | Mecklenburg-Vorpommern     | 54.0924, 12.0991       | 150         | Rostock             |
+| Germany       | Berlin-Brandenburg         | 52.5200, 13.4050       | 120         | Berlin              |
+| Germany       | Niedersachsen              | 52.3759, 9.7320        | 120         | Hanover             |
+| Germany       | Weser-Ems                  | 53.1435, 8.2146        | 120         | Oldenburg           |
+| Germany       | Nordrhein-Westfalen        | 51.2277, 6.7735        | 120         | Düsseldorf          |
+| Germany       | Sachsen-Thueringen         | 51.3397, 12.3731       | 120         | Leipzig             |
+| Germany       | Sachsen-Ost                | 51.0504, 13.7373       | 120         | Dresden             |
+| Germany       | Thueringen                 | 50.9848, 11.0299       | 120         | Erfurt              |
+| Germany       | Nordhessen                 | 51.3127, 9.4797        | 120         | Kassel              |
+| Germany       | Hessen                     | 50.1109, 8.6821        | 120         | Frankfurt           |
+| Germany       | Rheinland-Pfalz-Saarland   | 49.9929, 8.2473        | 150         | Mainz               |
+| Germany       | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120         | Stuttgart           |
+| Germany       | Bayern-Nord                | 49.4521, 11.0767       | 120         | Nuremberg           |
+| Germany       | Bayern-Sued                | 48.1351, 11.5820       | 120         | Munich              |
+| Germany       | Niederbayern               | 48.8333, 12.9667       | 120         | Deggendorf          |
+| Germany       | Bodensee-Allgaeu           | 47.6500, 9.4800        | 110         | Friedrichshafen     |
+| Germany       | Suedbaden                  | 47.9990, 7.8421        | 110         | Freiburg            |
 
 # get_frequencies.py
 

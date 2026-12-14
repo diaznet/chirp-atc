@@ -57,6 +57,7 @@ ou filtrez dans CHIRP.
 | Pays-Bas        | NL   | country file only |
 | Espagne         | ES   | 14                |
 | Italie          | IT   | 11                |
+| Allemagne       | DE   | 19                |
 
 ## Tableau des zones
 
@@ -128,6 +129,25 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Italie          | Calabria-Basilicata        | 38.9650, 16.2600       | 150        | Lamezia Terme       |
 | Italie          | Sicilia                    | 37.5667, 14.2667       | 280        | Enna                |
 | Italie          | Sardegna                   | 39.9000, 9.1000        | 180        | Oristano            |
+| Allemagne       | Schleswig-Holstein-Hamburg | 53.5511, 9.9937        | 120        | Hambourg            |
+| Allemagne       | Nordfriesland              | 54.4858, 9.0506        | 90         | Husum               |
+| Allemagne       | Mecklenburg-Vorpommern     | 54.0924, 12.0991       | 150        | Rostock             |
+| Allemagne       | Berlin-Brandenburg         | 52.5200, 13.4050       | 120        | Berlin              |
+| Allemagne       | Niedersachsen              | 52.3759, 9.7320        | 120        | Hanovre             |
+| Allemagne       | Weser-Ems                  | 53.1435, 8.2146        | 120        | Oldenburg           |
+| Allemagne       | Nordrhein-Westfalen        | 51.2277, 6.7735        | 120        | Düsseldorf          |
+| Allemagne       | Sachsen-Thueringen         | 51.3397, 12.3731       | 120        | Leipzig             |
+| Allemagne       | Sachsen-Ost                | 51.0504, 13.7373       | 120        | Dresde              |
+| Allemagne       | Thueringen                 | 50.9848, 11.0299       | 120        | Erfurt              |
+| Allemagne       | Nordhessen                 | 51.3127, 9.4797        | 120        | Cassel              |
+| Allemagne       | Hessen                     | 50.1109, 8.6821        | 120        | Francfort           |
+| Allemagne       | Rheinland-Pfalz-Saarland   | 49.9929, 8.2473        | 150        | Mayence             |
+| Allemagne       | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120        | Stuttgart           |
+| Allemagne       | Bayern-Nord                | 49.4521, 11.0767       | 120        | Nuremberg           |
+| Allemagne       | Bayern-Sued                | 48.1351, 11.5820       | 120        | Munich              |
+| Allemagne       | Niederbayern               | 48.8333, 12.9667       | 120        | Deggendorf          |
+| Allemagne       | Bodensee-Allgaeu           | 47.6500, 9.4800        | 110        | Friedrichshafen     |
+| Allemagne       | Suedbaden                  | 47.9990, 7.8421        | 110        | Fribourg-en-Brisgau |
 
 # get_frequencies.py
 
