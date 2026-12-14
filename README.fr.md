@@ -53,7 +53,7 @@ ou filtrez dans CHIRP.
 | Suisse          | CH   | 10                |
 | Allemagne       | DE   | 19                |
 | Espagne         | ES   | 14                |
-| France          | FR   | 15                |
+| France          | FR   | 19                |
 | Grande-Bretagne | GB   | 9                 |
 | Irlande         | IE   | country file only |
 | Italie          | IT   | 11                |
@@ -71,17 +71,6 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 
 | Pays            | Nom de la zone             | Coordonnées (lat, lon) | Rayon (km) | Ville de référence  |
 |-----------------|----------------------------|------------------------|------------|---------------------|
-| Belgique        | Belgium                    | 50.8469, 4.3667        | 100        | Bruxelles           |
-| Suisse          | Basel-North                | 47.564, 7.5836         | 50         | Bâle                |
-| Suisse          | Bern-Capital               | 46.9458, 7.4461        | 50         | Berne               |
-| Suisse          | Fribourg-Gruyere           | 46.8035, 7.1556        | 50         | Fribourg            |
-| Suisse          | Geneva-Leman               | 46.1868, 6.1283        | 50         | Genève              |
-| Suisse          | Lausanne-Vaud              | 46.5538, 6.6884        | 50         | Lausanne            |
-| Suisse          | Lucerne-Central            | 47.0556, 8.3007        | 50         | Lucerne             |
-| Suisse          | Neuchatel-Jura             | 46.9952, 6.9313        | 50         | Neuchâtel           |
-| Suisse          | Ticino-South               | 46.0068, 8.9505        | 50         | Lugano              |
-| Suisse          | Valais-Mountains           | 46.2303, 7.357         | 50         | Sion                |
-| Suisse          | Zurich-Metropolis          | 47.3726, 8.5417        | 50         | Zurich              |
 | Allemagne       | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120        | Stuttgart           |
 | Allemagne       | Bayern-Nord                | 49.4521, 11.0767       | 120        | Nuremberg           |
 | Allemagne       | Bayern-Sued                | 48.1351, 11.5820       | 120        | Munich              |
@@ -101,6 +90,7 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Allemagne       | Suedbaden                  | 47.9990, 7.8421        | 110        | Fribourg-en-Brisgau |
 | Allemagne       | Thueringen                 | 50.9848, 11.0299       | 120        | Erfurt              |
 | Allemagne       | Weser-Ems                  | 53.1435, 8.2146        | 120        | Oldenburg           |
+| Belgique        | Belgium                    | 50.8469, 4.3667        | 100        | Bruxelles           |
 | Espagne         | Andalucia Occidental       | 37.3891, -5.9845       | 150        | Séville             |
 | Espagne         | Andalucia Oriental         | 36.7213, -4.4214       | 220        | Málaga              |
 | Espagne         | Aragon-Navarra             | 41.6488, -0.8891       | 150        | Saragosse           |
@@ -118,18 +108,22 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | France          | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150        | Bordeaux            |
 | France          | Bourgogne-Franche-Comte    | 47.3229, 5.0375        | 150        | Dijon               |
 | France          | Bretagne Ouest             | 47.997, -4.0911        | 150        | Quimper             |
+| France          | Corse                      | 42.3069, 9.1507        | 100        | Corte               |
+| France          | Cote-Azur                  | 43.7034, 7.2663        | 130        | Nice                |
 | France          | Grand Est Est              | 48.5977, 7.7858        | 150        | Strasbourg          |
-| France          | Grand Est Ouest            | 48.6937, 6.1834        | 150        | Nancy               |
+| France          | Grand Est Ouest            | 48.6937, 6.1834        | 165        | Nancy               |
 | France          | Hauts-de-France Est        | 50.6302, 3.0763        | 150        | Lille               |
 | France          | Hauts-de-France Ouest      | 49.9004, 2.2897        | 150        | Amiens              |
-| France          | Ile-de-France              | 47.9112, 1.9113        | 150        | Orléans             |
+| France          | Ile-de-France              | 48.8566, 2.3522        | 150        | Paris               |
 | France          | Languedoc-Roussillon       | 43.6078, 3.8856        | 150        | Montpellier         |
+| France          | Massif-Central             | 46.3406, 2.6044        | 180        | Montluçon           |
 | France          | Midi-Pyrenees              | 43.6054, 1.44          | 150        | Toulouse            |
 | France          | Normandie-Bretagne Est     | 49.1199, -1.0883       | 150        | Saint-Lô            |
-| France          | Pays de la Loire           | 47.4918, -0.5445       | 150        | Angers              |
+| France          | Pays de la Loire           | 47.4918, -0.5445       | 180        | Angers              |
 | France          | Poitou-Charentes           | 46.5836, 0.3595        | 150        | Poitiers            |
 | France          | Provence-Alpes-Cote-Azur   | 43.3276, 5.3867        | 150        | Marseille           |
-| France          | Rhone-Alpes                | 45.7578, 4.832         | 150        | Lyon                |
+| France          | Pyrenees-Atlantiques       | 43.2951, -0.3708       | 100        | Pau                 |
+| France          | Rhone-Alpes                | 45.7578, 4.832         | 180        | Lyon                |
 | Grande-Bretagne | London and South East      | 51.5074, -0.1278       | 150        | Londres             |
 | Grande-Bretagne | Midlands                   | 52.4949, -1.8518       | 150        | Birmingham          |
 | Grande-Bretagne | North East England         | 54.9738, -1.6132       | 150        | Newcastle upon Tyne |
@@ -150,6 +144,16 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Italie          | Roma                       | 41.9028, 12.4964       | 150        | Rome                |
 | Italie          | Sardegna                   | 39.9000, 9.1000        | 180        | Oristano            |
 | Italie          | Sicilia                    | 37.5667, 14.2667       | 280        | Enna                |
+| Suisse          | Basel-North                | 47.564, 7.5836         | 50         | Bâle                |
+| Suisse          | Bern-Capital               | 46.9458, 7.4461        | 50         | Berne               |
+| Suisse          | Fribourg-Gruyere           | 46.8035, 7.1556        | 50         | Fribourg            |
+| Suisse          | Geneva-Leman               | 46.1868, 6.1283        | 50         | Genève              |
+| Suisse          | Lausanne-Vaud              | 46.5538, 6.6884        | 50         | Lausanne            |
+| Suisse          | Lucerne-Central            | 47.0556, 8.3007        | 50         | Lucerne             |
+| Suisse          | Neuchatel-Jura             | 46.9952, 6.9313        | 50         | Neuchâtel           |
+| Suisse          | Ticino-South               | 46.0068, 8.9505        | 50         | Lugano              |
+| Suisse          | Valais-Mountains           | 46.2303, 7.357         | 50         | Sion                |
+| Suisse          | Zurich-Metropolis          | 47.3726, 8.5417        | 50         | Zurich              |
 
 # Tout régénérer
 
