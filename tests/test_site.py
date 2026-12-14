@@ -18,6 +18,7 @@ AREAS = yaml.safe_load((REPO / 'areas.yaml').read_text(encoding='utf-8'))['count
 I18N = {lang: json.loads((REPO / 'site' / 'i18n' / '{}.json'.format(lang)).read_text(encoding='utf-8'))
         for lang in build_site.LANGUAGES}
 REAL_CODES = [c['country_code'] for c in AREAS]
+BORDERS = json.loads((REPO / 'site' / 'countries.geojson').read_text(encoding='utf-8'))
 
 
 # --------------------------------------------------------------- completeness
@@ -32,6 +33,32 @@ def test_every_country_has_a_name_in_every_language(code):
 def test_every_country_has_a_flag(code):
     flag = REPO / 'site' / 'flags' / '{}.svg'.format(code.lower())
     assert flag.exists(), "no flag for {}: expected {}".format(code, flag)
+
+
+@pytest.mark.parametrize("code", REAL_CODES)
+def test_every_country_has_a_border_shape(code):
+    codes = {f['properties']['code'] for f in BORDERS['features']}
+    assert code in codes, "{} missing from site/countries.geojson".format(code)
+
+
+def test_borders_declare_no_extra_countries():
+    """A stray feature would be dead weight; a missing one is caught above."""
+    codes = {f['properties']['code'] for f in BORDERS['features']}
+    assert codes == set(REAL_CODES), "site/countries.geojson vs areas.yaml: {}".format(codes ^ set(REAL_CODES))
+
+
+@pytest.mark.parametrize("feature", BORDERS['features'], ids=lambda f: f['properties']['code'])
+def test_border_shapes_stay_within_europe_and_macaronesia(feature):
+    """Catches an overseas territory (French Guiana, Reunion, ...) slipping back in."""
+    geom = feature['geometry']
+    polygons = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
+    for polygon in polygons:
+        for ring in polygon:
+            for lon, lat in ring:
+                assert -33 <= lon <= 41, "{}: longitude {} is outside Europe/Macaronesia".format(
+                    feature['properties']['code'], lon)
+                assert 26 <= lat <= 73, "{}: latitude {} is outside Europe/Macaronesia".format(
+                    feature['properties']['code'], lat)
 
 
 def test_i18n_files_declare_the_same_countries():
@@ -146,12 +173,64 @@ def test_build_site_writes_every_language(fixture_areas, fixture_dist, tmp_path)
     build_site.build_site(fixture_areas, fixture_dist, output, base_path='/chirp-atc', release_tag='airac-9999')
 
     assert (output / 'index.html').exists()
+    assert (output / 'map.html').exists()
     for lang in ('fr', 'de'):
         assert (output / lang / 'index.html').exists()
+        assert (output / lang / 'map.html').exists()
     assert (output / 'data.json').exists()
     assert (output / 'style.css').exists()
+    assert (output / 'countries.geojson').exists()
     assert (output / 'flags' / 'at.svg').exists()
     assert (output / 'flags' / 'ch.svg').exists()
+    assert (output / 'vendor' / 'leaflet' / 'leaflet.js').exists()
+    assert (output / 'vendor' / 'leaflet' / 'leaflet.css').exists()
+    assert (output / 'vendor' / 'leaflet' / 'images' / 'marker-icon.png').exists()
+
+
+def test_map_pages_reference_shared_data_not_a_per_language_copy(fixture_areas, fixture_dist, tmp_path):
+    """Each page fetches data.json/countries.geojson via one BASE_PATH variable, not a baked-in URL."""
+    output = tmp_path / '_site'
+    build_site.build_site(fixture_areas, fixture_dist, output, base_path='/chirp-atc', release_tag='airac-9999')
+    for page in (output / 'map.html', output / 'fr' / 'map.html', output / 'de' / 'map.html'):
+        text = page.read_text(encoding='utf-8')
+        assert 'var BASE_PATH = "/chirp-atc";' in text
+        assert "fetch(BASE_PATH + '/data.json')" in text
+        assert "fetch(BASE_PATH + '/countries.geojson')" in text
+        assert 'src="/chirp-atc/vendor/leaflet/leaflet.js"' in text
+
+
+def test_map_page_does_not_rely_on_leaflets_icon_path_autodetection(fixture_areas, fixture_dist, tmp_path):
+    """
+    L.Icon.Default auto-detects its image folder from leaflet.css's computed
+    style, which resolves against leaflet.css's own URL and breaks once
+    marker-icon.png is also referenced with an explicit base path (observed:
+    a doubled .../images//vendor/leaflet/images/marker-icon.png 404). A plain
+    L.icon() with an explicit iconUrl sidesteps the auto-detection entirely.
+    """
+    output = tmp_path / '_site'
+    build_site.build_site(fixture_areas, fixture_dist, output, base_path='/chirp-atc', release_tag='airac-9999')
+    text = (output / 'map.html').read_text(encoding='utf-8')
+    assert 'L.Icon.Default.mergeOptions' not in text
+    assert "L.icon({" in text
+    assert "icon: areaIcon" in text
+
+
+def test_cycle_badge_links_to_the_release(fixture_areas, fixture_dist, tmp_path):
+    output = tmp_path / '_site'
+    build_site.build_site(fixture_areas, fixture_dist, output, release_tag='airac-9999')
+    for page in (output / 'index.html', output / 'map.html'):
+        text = page.read_text(encoding='utf-8')
+        assert build_site.RELEASE_TAG_URL + '/airac-9999' in text
+        assert 'airac-9999' in text
+
+
+def test_pages_link_to_each_other(fixture_areas, fixture_dist, tmp_path):
+    output = tmp_path / '_site'
+    build_site.build_site(fixture_areas, fixture_dist, output, base_path='/chirp-atc', release_tag='airac-9999')
+    assert 'href="/chirp-atc/map.html"' in (output / 'index.html').read_text(encoding='utf-8')
+    assert 'href="/chirp-atc/"' in (output / 'map.html').read_text(encoding='utf-8')
+    # And each language's switch targets that same language, not English.
+    assert 'href="/chirp-atc/fr/"' in (output / 'fr' / 'map.html').read_text(encoding='utf-8')
 
 
 def test_data_json_matches_build_data(fixture_areas, fixture_dist, tmp_path):
