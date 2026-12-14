@@ -32,7 +32,7 @@ Dieses Repository generiert CHIRP-Speicherdateien zum Laden in Ihr Quansheng-Fun
 Die generierten CSVs sind im „Releases"-Tab dieses Repositories verfügbar. Die Releases folgen dem [AIRAC](https://de.wikipedia.org/wiki/Luftfahrthandbuch)-Zyklus: Alle 28 Tage wird zum Gültigkeitsdatum des Zyklus ein neues Release (z. B. `airac-2611`) veröffentlicht.
 
 Die neueste Version jeder Datei ist immer über einen festen Link erreichbar, zum Beispiel:
-`https://github.com/diaznet/chirp-atc/releases/latest/download/CH_AIRPORTS_GENEVA-LEMAN.CSV`
+`https://github.com/diaznet/chirp-atc/releases/latest/download/FR_AIRPORTS_CORSE.CSV`
 
 Hinweis: Die Daten stammen von OpenAIP, einer von der Community gepflegten Datenbank, die selbst nicht nach dem AIRAC-Zeitplan aktualisiert wird.
 
@@ -49,8 +49,8 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Land           | Code | Gebietslisten     |
 |----------------|------|-------------------|
 | Österreich     | AT   | country file only |
-| Belgien        | BE   | 1                 |
-| Schweiz        | CH   | 10                |
+| Belgien        | BE   | nur Länderdatei   |
+| Schweiz        | CH   | nur Länderdatei   |
 | Deutschland    | DE   | 19                |
 | Spanien        | ES   | 14                |
 | Frankreich     | FR   | 19                |
@@ -71,7 +71,6 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 
 | Land           | Gebietsname                | Koordinaten (Lat, Lon) | Radius (km) | Referenzstadt       |
 |----------------|----------------------------|------------------------|-------------|---------------------|
-| Belgien        | Belgium                    | 50.8469, 4.3667        | 100         | Brüssel             |
 | Deutschland    | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120         | Stuttgart           |
 | Deutschland    | Bayern-Nord                | 49.4521, 11.0767       | 120         | Nürnberg            |
 | Deutschland    | Bayern-Sued                | 48.1351, 11.5820       | 120         | München             |
@@ -130,16 +129,6 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 | Italien        | Roma                       | 41.9028, 12.4964       | 150         | Rom                 |
 | Italien        | Sardegna                   | 39.9000, 9.1000        | 180         | Oristano            |
 | Italien        | Sicilia                    | 37.5667, 14.2667       | 280         | Enna                |
-| Schweiz        | Basel-North                | 47.564, 7.5836         | 50          | Basel               |
-| Schweiz        | Bern-Capital               | 46.9458, 7.4461        | 50          | Bern                |
-| Schweiz        | Fribourg-Gruyere           | 46.8035, 7.1556        | 50          | Freiburg            |
-| Schweiz        | Geneva-Leman               | 46.1868, 6.1283        | 50          | Genf                |
-| Schweiz        | Lausanne-Vaud              | 46.5538, 6.6884        | 50          | Lausanne            |
-| Schweiz        | Lucerne-Central            | 47.0556, 8.3007        | 50          | Luzern              |
-| Schweiz        | Neuchatel-Jura             | 46.9952, 6.9313        | 50          | Neuenburg           |
-| Schweiz        | Ticino-South               | 46.0068, 8.9505        | 50          | Lugano              |
-| Schweiz        | Valais-Mountains           | 46.2303, 7.357         | 50          | Sitten              |
-| Schweiz        | Zurich-Metropolis          | 47.3726, 8.5417        | 50          | Zürich              |
 | Spanien        | Andalucia Occidental       | 37.3891, -5.9845       | 150         | Sevilla             |
 | Spanien        | Andalucia Oriental         | 36.7213, -4.4214       | 220         | Málaga              |
 | Spanien        | Aragon-Navarra             | 41.6488, -0.8891       | 150         | Saragossa           |
