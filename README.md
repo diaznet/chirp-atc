@@ -5,6 +5,7 @@ CHIRP files for ATC frequencies
 
 This repository aims to generate CHIRP memory files to be loaded in your Quansheng radio.
 
+**🆕 New: choose which files to download — [List](https://diaznet.github.io/chirp-atc/) | [Map](https://diaznet.github.io/chirp-atc/map.html)**
 
 <p align="center">
   <img src="img/qs.jpg" />
