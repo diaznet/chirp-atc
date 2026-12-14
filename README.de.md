@@ -56,6 +56,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Luxemburg      | LU   | country file only |
 | Niederlande    | NL   | country file only |
 | Spanien        | ES   | 14                |
+| Italien        | IT   | 11                |
 
 ## Gebiets-Tabelle
 
@@ -116,6 +117,17 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 | Spanien        | Asturias-Leon              | 43.3619, -5.8494       | 150         | Oviedo              |
 | Spanien        | Extremadura                | 38.9165, -6.3436       | 150         | Mérida              |
 | Spanien        | Canarias                   | 28.3000, -15.9000      | 250         | Las Palmas          |
+| Italien        | Nord-Ovest                 | 45.4642, 9.1900        | 150         | Mailand             |
+| Italien        | Piemonte-Liguria           | 45.0703, 7.6869        | 150         | Turin               |
+| Italien        | Nord-Est                   | 45.4408, 12.3155       | 150         | Venedig             |
+| Italien        | Centro                     | 43.7696, 11.2558       | 150         | Florenz             |
+| Italien        | Roma                       | 41.9028, 12.4964       | 150         | Rom                 |
+| Italien        | Abruzzo-Marche             | 42.4618, 14.2161       | 150         | Pescara             |
+| Italien        | Campania-Molise            | 40.8518, 14.2681       | 150         | Neapel              |
+| Italien        | Puglia                     | 41.1171, 16.8719       | 180         | Bari                |
+| Italien        | Calabria-Basilicata        | 38.9650, 16.2600       | 150         | Lamezia Terme       |
+| Italien        | Sicilia                    | 37.5667, 14.2667       | 280         | Enna                |
+| Italien        | Sardegna                   | 39.9000, 9.1000        | 180         | Oristano            |
 
 # get_frequencies.py
 
