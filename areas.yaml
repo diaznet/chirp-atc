@@ -269,7 +269,8 @@ countries:
         reference_city: "Nancy"
         latitude: 48.6937
         longitude: 6.1834
-        radius: 150
+        # Reaches Rethel, just past Reims.
+        radius: 165
       - name: "Hauts-de-France Est"
         reference_city: "Lille"
         latitude: 50.6302
@@ -281,9 +282,10 @@ countries:
         longitude: 2.2897
         radius: 150
       - name: "Ile-de-France"
-        reference_city: "Orléans"
-        latitude: 47.9112
-        longitude: 1.9113
+        reference_city: "Paris"
+        latitude: 48.8566
+        longitude: 2.3522
+        # Reaches Orleans to the south and Reims/Epernay/Sezanne/Rethel to the northeast.
         radius: 150
       - name: "Languedoc-Roussillon"
         reference_city: "Montpellier"
@@ -304,7 +306,8 @@ countries:
         reference_city: "Angers"
         latitude: 47.4918
         longitude: -0.5445
-        radius: 150
+        # Reaches Ile d'Yeu off the Vendee coast.
+        radius: 180
       - name: "Poitou-Charentes"
         reference_city: "Poitiers"
         latitude: 46.5836
@@ -315,11 +318,37 @@ countries:
         latitude: 43.3276
         longitude: 5.3867
         radius: 150
+      - name: "Cote-Azur"
+        reference_city: "Nice"
+        latitude: 43.7034
+        longitude: 7.2663
+        # Reaches Monaco, Isola 2000 and the southern Alps strips around Barcelonnette
+        # and Mont-Dauphin.
+        radius: 130
       - name: "Rhone-Alpes"
         reference_city: "Lyon"
         latitude: 45.7578
         longitude: 4.832
-        radius: 150
+        # Reaches the high-Alps strips around Tignes and Sollieres.
+        radius: 180
+      - name: "Massif-Central"
+        reference_city: "Montluçon"
+        latitude: 46.3406
+        longitude: 2.6044
+        # Covers Bourges, Nevers, Aurillac, Brive, Limoges, Ussel and Saint-Flour.
+        radius: 180
+      - name: "Pyrenees-Atlantiques"
+        reference_city: "Pau"
+        latitude: 43.2951
+        longitude: -0.3708
+        # Covers Biarritz, Oloron and the small Bearn strips, too far
+        # southwest for Bordeaux-Aquitaine's radius.
+        radius: 100
+      - name: "Corse"
+        reference_city: "Corte"
+        latitude: 42.3069
+        longitude: 9.1507
+        radius: 100
   - name: "Great Britain"
     country_code: "GB"
     areas:

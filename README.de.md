@@ -53,7 +53,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Schweiz        | CH   | 10                |
 | Deutschland    | DE   | 19                |
 | Spanien        | ES   | 14                |
-| Frankreich     | FR   | 15                |
+| Frankreich     | FR   | 19                |
 | Großbritannien | GB   | 9                 |
 | Irland         | IE   | country file only |
 | Italien        | IT   | 11                |
@@ -72,16 +72,6 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 | Land           | Gebietsname                | Koordinaten (Lat, Lon) | Radius (km) | Referenzstadt       |
 |----------------|----------------------------|------------------------|-------------|---------------------|
 | Belgien        | Belgium                    | 50.8469, 4.3667        | 100         | Brüssel             |
-| Schweiz        | Basel-North                | 47.564, 7.5836         | 50          | Basel               |
-| Schweiz        | Bern-Capital               | 46.9458, 7.4461        | 50          | Bern                |
-| Schweiz        | Fribourg-Gruyere           | 46.8035, 7.1556        | 50          | Freiburg            |
-| Schweiz        | Geneva-Leman               | 46.1868, 6.1283        | 50          | Genf                |
-| Schweiz        | Lausanne-Vaud              | 46.5538, 6.6884        | 50          | Lausanne            |
-| Schweiz        | Lucerne-Central            | 47.0556, 8.3007        | 50          | Luzern              |
-| Schweiz        | Neuchatel-Jura             | 46.9952, 6.9313        | 50          | Neuenburg           |
-| Schweiz        | Ticino-South               | 46.0068, 8.9505        | 50          | Lugano              |
-| Schweiz        | Valais-Mountains           | 46.2303, 7.357         | 50          | Sitten              |
-| Schweiz        | Zurich-Metropolis          | 47.3726, 8.5417        | 50          | Zürich              |
 | Deutschland    | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120         | Stuttgart           |
 | Deutschland    | Bayern-Nord                | 49.4521, 11.0767       | 120         | Nürnberg            |
 | Deutschland    | Bayern-Sued                | 48.1351, 11.5820       | 120         | München             |
@@ -101,35 +91,25 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 | Deutschland    | Suedbaden                  | 47.9990, 7.8421        | 110         | Freiburg            |
 | Deutschland    | Thueringen                 | 50.9848, 11.0299       | 120         | Erfurt              |
 | Deutschland    | Weser-Ems                  | 53.1435, 8.2146        | 120         | Oldenburg           |
-| Spanien        | Andalucia Occidental       | 37.3891, -5.9845       | 150         | Sevilla             |
-| Spanien        | Andalucia Oriental         | 36.7213, -4.4214       | 220         | Málaga              |
-| Spanien        | Aragon-Navarra             | 41.6488, -0.8891       | 150         | Saragossa           |
-| Spanien        | Asturias-Leon              | 43.3619, -5.8494       | 150         | Oviedo              |
-| Spanien        | Baleares                   | 39.5696, 2.6502        | 150         | Palma               |
-| Spanien        | Canarias                   | 28.3000, -15.9000      | 250         | Las Palmas          |
-| Spanien        | Castilla y Leon            | 41.6523, -4.7245       | 150         | Valladolid          |
-| Spanien        | Cataluna                   | 41.3874, 2.1686        | 150         | Barcelona           |
-| Spanien        | Extremadura                | 38.9165, -6.3436       | 150         | Mérida              |
-| Spanien        | Galicia                    | 43.3623, -8.4115       | 150         | A Coruña            |
-| Spanien        | Levante                    | 39.4699, -0.3763       | 150         | Valencia            |
-| Spanien        | Madrid-Centro              | 40.4168, -3.7038       | 200         | Madrid              |
-| Spanien        | Murcia-Almeria             | 37.9922, -1.1307       | 150         | Murcia              |
-| Spanien        | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150         | Bilbao              |
 | Frankreich     | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150         | Bordeaux            |
 | Frankreich     | Bourgogne-Franche-Comte    | 47.3229, 5.0375        | 150         | Dijon               |
 | Frankreich     | Bretagne Ouest             | 47.997, -4.0911        | 150         | Quimper             |
+| Frankreich     | Corse                      | 42.3069, 9.1507        | 100         | Corte               |
+| Frankreich     | Cote-Azur                  | 43.7034, 7.2663        | 130         | Nizza               |
 | Frankreich     | Grand Est Est              | 48.5977, 7.7858        | 150         | Straßburg           |
-| Frankreich     | Grand Est Ouest            | 48.6937, 6.1834        | 150         | Nancy               |
+| Frankreich     | Grand Est Ouest            | 48.6937, 6.1834        | 165         | Nancy               |
 | Frankreich     | Hauts-de-France Est        | 50.6302, 3.0763        | 150         | Lille               |
 | Frankreich     | Hauts-de-France Ouest      | 49.9004, 2.2897        | 150         | Amiens              |
-| Frankreich     | Ile-de-France              | 47.9112, 1.9113        | 150         | Orléans             |
+| Frankreich     | Ile-de-France              | 48.8566, 2.3522        | 150         | Paris               |
 | Frankreich     | Languedoc-Roussillon       | 43.6078, 3.8856        | 150         | Montpellier         |
+| Frankreich     | Massif-Central             | 46.3406, 2.6044        | 180         | Montluçon           |
 | Frankreich     | Midi-Pyrenees              | 43.6054, 1.44          | 150         | Toulouse            |
 | Frankreich     | Normandie-Bretagne Est     | 49.1199, -1.0883       | 150         | Saint-Lô            |
-| Frankreich     | Pays de la Loire           | 47.4918, -0.5445       | 150         | Angers              |
+| Frankreich     | Pays de la Loire           | 47.4918, -0.5445       | 180         | Angers              |
 | Frankreich     | Poitou-Charentes           | 46.5836, 0.3595        | 150         | Poitiers            |
 | Frankreich     | Provence-Alpes-Cote-Azur   | 43.3276, 5.3867        | 150         | Marseille           |
-| Frankreich     | Rhone-Alpes                | 45.7578, 4.832         | 150         | Lyon                |
+| Frankreich     | Pyrenees-Atlantiques       | 43.2951, -0.3708       | 100         | Pau                 |
+| Frankreich     | Rhone-Alpes                | 45.7578, 4.832         | 180         | Lyon                |
 | Großbritannien | London and South East      | 51.5074, -0.1278       | 150         | London              |
 | Großbritannien | Midlands                   | 52.4949, -1.8518       | 150         | Birmingham          |
 | Großbritannien | North East England         | 54.9738, -1.6132       | 150         | Newcastle upon Tyne |
@@ -150,6 +130,30 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 | Italien        | Roma                       | 41.9028, 12.4964       | 150         | Rom                 |
 | Italien        | Sardegna                   | 39.9000, 9.1000        | 180         | Oristano            |
 | Italien        | Sicilia                    | 37.5667, 14.2667       | 280         | Enna                |
+| Schweiz        | Basel-North                | 47.564, 7.5836         | 50          | Basel               |
+| Schweiz        | Bern-Capital               | 46.9458, 7.4461        | 50          | Bern                |
+| Schweiz        | Fribourg-Gruyere           | 46.8035, 7.1556        | 50          | Freiburg            |
+| Schweiz        | Geneva-Leman               | 46.1868, 6.1283        | 50          | Genf                |
+| Schweiz        | Lausanne-Vaud              | 46.5538, 6.6884        | 50          | Lausanne            |
+| Schweiz        | Lucerne-Central            | 47.0556, 8.3007        | 50          | Luzern              |
+| Schweiz        | Neuchatel-Jura             | 46.9952, 6.9313        | 50          | Neuenburg           |
+| Schweiz        | Ticino-South               | 46.0068, 8.9505        | 50          | Lugano              |
+| Schweiz        | Valais-Mountains           | 46.2303, 7.357         | 50          | Sitten              |
+| Schweiz        | Zurich-Metropolis          | 47.3726, 8.5417        | 50          | Zürich              |
+| Spanien        | Andalucia Occidental       | 37.3891, -5.9845       | 150         | Sevilla             |
+| Spanien        | Andalucia Oriental         | 36.7213, -4.4214       | 220         | Málaga              |
+| Spanien        | Aragon-Navarra             | 41.6488, -0.8891       | 150         | Saragossa           |
+| Spanien        | Asturias-Leon              | 43.3619, -5.8494       | 150         | Oviedo              |
+| Spanien        | Baleares                   | 39.5696, 2.6502        | 150         | Palma               |
+| Spanien        | Canarias                   | 28.3000, -15.9000      | 250         | Las Palmas          |
+| Spanien        | Castilla y Leon            | 41.6523, -4.7245       | 150         | Valladolid          |
+| Spanien        | Cataluna                   | 41.3874, 2.1686        | 150         | Barcelona           |
+| Spanien        | Extremadura                | 38.9165, -6.3436       | 150         | Mérida              |
+| Spanien        | Galicia                    | 43.3623, -8.4115       | 150         | A Coruña            |
+| Spanien        | Levante                    | 39.4699, -0.3763       | 150         | Valencia            |
+| Spanien        | Madrid-Centro              | 40.4168, -3.7038       | 200         | Madrid              |
+| Spanien        | Murcia-Almeria             | 37.9922, -1.1307       | 150         | Murcia              |
+| Spanien        | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150         | Bilbao              |
 
 # Alles neu generieren
 
