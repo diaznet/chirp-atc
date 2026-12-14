@@ -8,7 +8,7 @@
 - **Functions/methods**: snake_case (`get_frequencies`, `channel_to_frequency`)
 - **Constants**: UPPER_SNAKE_CASE (`DEFAULT_RADIUS`, `OEAIP_EXPORTS_BASE_URL`)
 - **Private methods**: prefixed with underscore (`_validate_country_code`, `_get_openaip_data`)
-- **Constructor params**: prefixed with underscore (`_country_code`, `_postal_code`)
+- **Constructor params**: prefixed with underscore (`_country_code`, `_location`)
 
 ### Type Annotations
 - All method signatures include return type annotations (`: str`, `-> None`, `-> list`)
@@ -51,7 +51,7 @@ logger.disable("openaip_frequencies")
 
 ### Pipeline Pattern (get_frequencies.py)
 1. Parse CLI args with argparse
-2. Iterate countries × postal codes using `itertools.zip_longest`
+2. Iterate countries × search centers using `itertools.zip_longest`
 3. For each combination, instantiate `OpenAIPFrequencies` and call `get_frequencies(type_)`
 4. Format output (JSON to stdout or CSV to file)
 
@@ -68,7 +68,7 @@ item.get('icaoCode', item.get('altIdentifier', ''))
 ```
 
 ### Geographic Filtering
-- Geocode postal code → lat/lon via Nominatim
+- Search center given as an explicit (latitude, longitude) pair; no geocoding
 - For Points: `geodesic(location, point).km <= radius`
 - For Polygons: compute centroid, then distance check
 
@@ -85,7 +85,7 @@ item.get('icaoCode', item.get('altIdentifier', ''))
 - TStep always `8.33` for EU airband
 
 ## Error Handling
-- `ValueError` raised for invalid country codes and postal codes
+- `ValueError` raised for invalid country codes and locations
 - `assert` used for type validation in `get_frequencies()`
 - No try/except wrapping of the HTTPS export fetch (fails loudly)
 
@@ -94,7 +94,7 @@ item.get('icaoCode', item.get('altIdentifier', ''))
 |---------|--------------|
 | urllib.request (stdlib) | Anonymous HTTPS GET of the export file, decode + json.loads |
 | pycountry | `pycountry.countries.get(alpha_2=code)` for validation |
-| geopy | `Nominatim` geocoder with custom user_agent string |
+| geopy | `geodesic(a, b).km` for great-circle distances |
 | shapely | `Polygon` creation from coordinate lists, centroid calculation |
 | loguru | `logger.debug()`, `logger.disable()`, `logger.enable()`, `logger.add()` |
-| argparse | Standard CLI parsing with `nargs='+'`, `choices`, `action='store_true'` |
+| argparse | Standard CLI parsing with `nargs='+'`, `nargs=2` + `action='append'`, `choices`, `action='store_true'` |

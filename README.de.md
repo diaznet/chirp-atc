@@ -43,43 +43,43 @@ Da ältere Quansheng-Funkgeräte nur etwa 200 Frequenzen im Speicher verwalten k
 
 Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 
-| Land         | Gebietsname             | Postleitzahl | Radius (km) | Referenzstadt   |
-|--------------|-------------------------|--------------|-------------|-----------------|
-| Schweiz      | Geneva-Leman            | 1200         | 50          | Genf            |
-| Schweiz      | Lausanne-Vaud           | 1000         | 50          | Lausanne        |
-| Schweiz      | Fribourg-Gruyère        | 1700         | 50          | Freiburg        |
-| Schweiz      | Neuchatel-Jura          | 2000         | 50          | Neuenburg       |
-| Schweiz      | Bern-Capital            | 3000         | 50          | Bern            |
-| Schweiz      | Basel-North             | 4000         | 50          | Basel           |
-| Schweiz      | Valais-Mountains        | 1950         | 50          | Sitten          |
-| Schweiz      | Lucerne-Central         | 6000         | 50          | Luzern          |
-| Schweiz      | Zurich-Metropolis       | 8001         | 50          | Zürich          |
-| Schweiz      | Ticino-South            | 6900         | 50          | Lugano          |
-| Frankreich   | Île-de-France           | 45000        | 150         | Orléans         |
-| Frankreich   | Normandie-Bretagne Est  | 50000        | 150         | Saint-Lô        |
-| Frankreich   | Bretagne Ouest          | 29000        | 150         | Quimper         |
-| Frankreich   | Pays de la Loire        | 49000        | 150         | Angers          |
-| Frankreich   | Poitou-Charentes        | 86000        | 150         | Poitiers        |
-| Frankreich   | Bordeaux-Aquitaine      | 33000        | 150         | Bordeaux        |
-| Frankreich   | Midi-Pyrénées           | 31000        | 150         | Toulouse        |
-| Frankreich   | Languedoc-Roussillon    | 34000        | 150         | Montpellier     |
-| Frankreich   | Provence-Alpes-Côte d'Azur | 13000     | 150         | Marseille       |
-| Frankreich   | Rhône-Alpes             | 69000        | 150         | Lyon            |
-| Frankreich   | Bourgogne-Franche-Comté | 21000        | 150         | Dijon           |
-| Frankreich   | Grand Est Ouest         | 54000        | 150         | Nancy           |
-| Frankreich   | Grand Est Est           | 67000        | 150         | Straßburg       |
-| Frankreich   | Hauts-de-France Ouest   | 80000        | 150         | Amiens          |
-| Frankreich   | Hauts-de-France Est     | 59000        | 150         | Lille           |
-| Großbritannien | London and South East | EC1A         | 150         | London          |
-| Großbritannien | Midlands              | B1           | 150         | Birmingham      |
-| Großbritannien | North West England    | M1           | 150         | Manchester      |
-| Großbritannien | Yorkshire and Humber  | LS1          | 150         | Leeds           |
-| Großbritannien | North East England    | NE1          | 150         | Newcastle upon Tyne |
-| Großbritannien | South West England    | BS1          | 150         | Bristol         |
-| Großbritannien | Wales                 | CF10         | 150         | Cardiff         |
-| Großbritannien | Scotland Central Belt | G1           | 150         | Glasgow         |
-| Großbritannien | Scotland North        | AB10         | 150         | Aberdeen        |
-| Belgien       | Belgium               | 1000         | 100         | Brüssel         |
+| Land           | Gebietsname                | Koordinaten (Lat, Lon) | Radius (km) | Referenzstadt       |
+|----------------|----------------------------|------------------------|-------------|---------------------|
+| Schweiz        | Geneva-Leman               | 46.1868, 6.1283        | 50          | Genf                |
+| Schweiz        | Lausanne-Vaud              | 46.5538, 6.6884        | 50          | Lausanne            |
+| Schweiz        | Fribourg-Gruyère           | 46.8035, 7.1556        | 50          | Freiburg            |
+| Schweiz        | Neuchatel-Jura             | 46.9952, 6.9313        | 50          | Neuenburg           |
+| Schweiz        | Bern-Capital               | 46.9458, 7.4461        | 50          | Bern                |
+| Schweiz        | Basel-North                | 47.564, 7.5836         | 50          | Basel               |
+| Schweiz        | Valais-Mountains           | 46.2303, 7.357         | 50          | Sitten              |
+| Schweiz        | Lucerne-Central            | 47.0556, 8.3007        | 50          | Luzern              |
+| Schweiz        | Zurich-Metropolis          | 47.3726, 8.5417        | 50          | Zürich              |
+| Schweiz        | Ticino-South               | 46.0068, 8.9505        | 50          | Lugano              |
+| Frankreich     | Île-de-France              | 47.9112, 1.9113        | 150         | Orléans             |
+| Frankreich     | Normandie-Bretagne Est     | 49.1199, -1.0883       | 150         | Saint-Lô            |
+| Frankreich     | Bretagne Ouest             | 47.997, -4.0911        | 150         | Quimper             |
+| Frankreich     | Pays de la Loire           | 47.4918, -0.5445       | 150         | Angers              |
+| Frankreich     | Poitou-Charentes           | 46.5836, 0.3595        | 150         | Poitiers            |
+| Frankreich     | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150         | Bordeaux            |
+| Frankreich     | Midi-Pyrénées              | 43.6054, 1.44          | 150         | Toulouse            |
+| Frankreich     | Languedoc-Roussillon       | 43.6078, 3.8856        | 150         | Montpellier         |
+| Frankreich     | Provence-Alpes-Côte d'Azur | 43.3276, 5.3867        | 150         | Marseille           |
+| Frankreich     | Rhône-Alpes                | 45.7578, 4.832         | 150         | Lyon                |
+| Frankreich     | Bourgogne-Franche-Comté    | 47.3229, 5.0375        | 150         | Dijon               |
+| Frankreich     | Grand Est Ouest            | 48.6937, 6.1834        | 150         | Nancy               |
+| Frankreich     | Grand Est Est              | 48.5977, 7.7858        | 150         | Straßburg           |
+| Frankreich     | Hauts-de-France Ouest      | 49.9004, 2.2897        | 150         | Amiens              |
+| Frankreich     | Hauts-de-France Est        | 50.6302, 3.0763        | 150         | Lille               |
+| Großbritannien | London and South East      | 51.5074, -0.1278       | 150         | London              |
+| Großbritannien | Midlands                   | 52.4949, -1.8518       | 150         | Birmingham          |
+| Großbritannien | North West England         | 53.4425, -2.2325       | 150         | Manchester          |
+| Großbritannien | Yorkshire and Humber       | 53.7974, -1.5438       | 150         | Leeds               |
+| Großbritannien | North East England         | 54.9738, -1.6132       | 150         | Newcastle upon Tyne |
+| Großbritannien | South West England         | 51.4538, -2.5973       | 150         | Bristol             |
+| Großbritannien | Wales                      | 51.4817, -3.1792       | 150         | Cardiff             |
+| Großbritannien | Scotland Central Belt      | 55.8612, -4.2502       | 150         | Glasgow             |
+| Großbritannien | Scotland North             | 57.1482, -2.0928       | 150         | Aberdeen            |
+| Belgien        | Belgium                    | 50.8469, 4.3667        | 100         | Brüssel             |
 
 # get_frequencies.py
 
@@ -89,7 +89,7 @@ Die folgende Tabelle zeigt die aktuell generierten gebietsspezifischen CSVs:
 
 - Extrahiert ATC-Frequenzen aus OpenAIP basierend auf Land oder Region.
 - Ermöglicht Filterung nach Frequenztyp (Flughäfen, Lufträume).
-- Unterstützt die Angabe einer Postleitzahl und eines Radius für ein gezieltes geografisches Gebiet.
+- Unterstützt die Angabe eines Suchmittelpunkts (Breiten-/Längengrad) und eines Radius für ein gezieltes geografisches Gebiet.
 - Gibt Daten im Format `CHIRP-CSV` oder `Console-JSON` aus.
 - Unterstützt einen Debug-Modus zur Fehlersuche.
 
@@ -128,7 +128,7 @@ python get_frequencies.py -h
 Dies zeigt die verfügbaren Optionen an:
 
 ```bash
-usage: get_frequencies.py [-h] -c COUNTRY [COUNTRY ...] [-t TYPE [TYPE ...]] [-p POSTAL_CODE [POSTAL_CODE ...]] [-r RADIUS]
+usage: get_frequencies.py [-h] -c COUNTRY [COUNTRY ...] [-t TYPE [TYPE ...]] [-l LAT LON] [-r RADIUS]
                           [-o {CHIRP-CSV,Console-JSON}] [-s SUFFIX] [-d]
 
 Get frequencies for a specific country from openAIP.
@@ -139,10 +139,12 @@ options:
                         ISO alpha-2 country codes.
   -t TYPE [TYPE ...], --type TYPE [TYPE ...]
                         Types of frequencies. Supported values are 'airports', 'airspaces'. Defaults to all.
-  -p POSTAL_CODE [POSTAL_CODE ...], --postal-code POSTAL_CODE [POSTAL_CODE ...]
-                        Postal code, to narrow down the output to a specific area.
+  -l LAT LON, --location LAT LON
+                        Latitude and longitude of a search center, to narrow down the output to a specific area.
+                        Repeat the option to pair one center with each country.
   -r RADIUS, --radius RADIUS
-                        Radius in kilometers around postal code, to narrow down the output to a specific area. Default is ().
+                        Radius in kilometers around the search center, to narrow down the output to a specific area.
+                        If a location is specified, default is 50.
   -o {CHIRP-CSV,Console-JSON}, --output {CHIRP-CSV,Console-JSON}
                         Output type. Default is Console-JSON.
   -s SUFFIX, --suffix SUFFIX
@@ -157,8 +159,8 @@ options:
   - `airports`
   - `airspaces`
   - Standard: alle.
-- `-p POSTAL_CODE [POSTAL_CODE ...], --postal-code POSTAL_CODE [POSTAL_CODE ...]`: Ergebnisse durch Angabe einer Postleitzahl eingrenzen.
-- `-r RADIUS, --radius RADIUS`: Radius (in Kilometern) um eine Postleitzahl angeben. Standard: kein Radius.
+- `-l LAT LON, --location LAT LON`: Ergebnisse auf ein Gebiet um einen Punkt eingrenzen, angegeben als Breiten- und Längengrad. Option wiederholen, um je einen Suchmittelpunkt pro Land anzugeben.
+- `-r RADIUS, --radius RADIUS`: Radius (in Kilometern) um den Suchmittelpunkt angeben. Standard: kein Radius, bzw. 50 km, wenn eine Position angegeben ist.
 - `-o {CHIRP-CSV,Console-JSON}, --output {CHIRP-CSV,Console-JSON}`: Ausgabeformat wählen. Standard: `Console-JSON`.
 - `-s SUFFIX, --suffix SUFFIX`: Suffix an den Ausgabedateinamen anhängen.
 - `-d, --debug`: Debug-Modus aktivieren (Ausgabe auf STDERR).
@@ -177,10 +179,10 @@ options:
     python get_frequencies.py -c FR DE -t airports
     ```
 
-3. **Frequenzen im Umkreis von 50 km um eine Postleitzahl abrufen (z. B. 8001 in Zürich):**
+3. **Frequenzen im Umkreis von 50 km um einen Punkt abrufen (z. B. Zürich):**
 
     ```bash
-    python get_frequencies.py -c CH -p 8001 -r 50
+    python get_frequencies.py -c CH -l 47.3726 8.5417 -r 50
     ```
 
 4. **Frequenzen im CSV-Format exportieren:**

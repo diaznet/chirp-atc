@@ -7,7 +7,7 @@
 | Package | Version | Purpose |
 |---------|---------|---------|
 | pycountry | 24.6.1 | ISO country code validation and lookup |
-| geopy | 2.x | Geocoding postal codes (rate-limited, 1 req/s) and geodesic distances |
+| geopy | 2.x | Geodesic (great-circle) distances |
 | shapely | 2.x | Geographic filtering (distance to points and airspace polygons) |
 | loguru | 0.7.x | Structured logging with debug mode |
 | PyYAML | 6.x | Parsing areas.yaml in build_all.py |
@@ -21,7 +21,7 @@ pip install -r requirements.txt
 
 # Run (examples)
 python get_frequencies.py -c CH -o CHIRP-CSV
-python get_frequencies.py -c FR -p 69000 -r 150 -o CHIRP-CSV -s _Rhone-Alpes
+python get_frequencies.py -c FR -l 45.7578 4.8320 -r 150 -o CHIRP-CSV -s _Rhone-Alpes
 python get_frequencies.py -c GB -o Console-JSON -d
 
 # Help

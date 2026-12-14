@@ -18,7 +18,8 @@
                 "--debug",
                 "--country", "FR", "CH",
                 "--type", "airports", "airspaces",
-                "--postal-code", "07000", "8005",
+                "--location", "44.7353", "4.5991",
+                "--location", "47.3726", "8.5417",
                 "--radius", "55",
                 "--output", "Console-JSON"
             ]
@@ -58,7 +59,7 @@
             ]
         },
         {
-            "name": "Debug: get_frequencies|GB|EC1A|Airports|Console-JSON",
+            "name": "Debug: get_frequencies|GB|London|Airports|Console-JSON",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/get_frequencies.py",
@@ -71,7 +72,7 @@
                 "--debug",
                 "--country", "GB",
                 "--type", "airspaces",
-                "--postal-code", "EC1A",
+                "--location", "51.5074", "-0.1278",
                 "--output", "CHIRP-CSV"
             ]
         }
