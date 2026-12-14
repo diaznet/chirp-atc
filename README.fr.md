@@ -54,6 +54,7 @@ ou filtrez dans CHIRP.
 | Irlande         | IE   | country file only |
 | Portugal        | PT   | country file only |
 | Luxembourg      | LU   | country file only |
+| Pays-Bas        | NL   | country file only |
 
 ## Tableau des zones
 

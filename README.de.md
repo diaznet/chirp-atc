@@ -54,6 +54,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Irland         | IE   | country file only |
 | Portugal       | PT   | country file only |
 | Luxemburg      | LU   | country file only |
+| Niederlande    | NL   | country file only |
 
 ## Gebiets-Tabelle
 
