@@ -1,3 +1,93 @@
+# chirp-atc
+
+Generates CHIRP memory CSVs of EU airband ATC frequencies for Quansheng radios, from
+OpenAIP's public exports. `areas.yaml` declares what gets built; `build_all.py` builds it
+all; GitHub Actions publishes one release per AIRAC cycle.
+
+Run `python -m pytest -q` and `python build_all.py --country <CC> --report` before
+proposing a change to areas or frequency handling. The report reads the same exports as
+the build, so it costs one download and answers what the build will do.
+
+## Adding or changing a country
+
+1. Add it to `areas.yaml`: `name`, `country_code`, and `areas` only when the country-wide
+   lists exceed the radio's memory. A country that fits needs no areas.
+2. Size the areas with `python build_all.py --country <CC> --report`, which prints each
+   area's channel count and names every channel no area covers. Iterate until nothing is
+   uncovered and every area is under the limit. Expect several passes; the uncovered list
+   names the airfield, so widen the nearest area or add one.
+3. Hand-pick each area's `latitude`/`longitude` and verify it is the intended city. There
+   is no geocoding anywhere in this project, by design: areas carry fixed coordinates so
+   CI never depends on a geocoding service.
+4. Update the Countries and Areas tables in all three READMEs, and this file's country
+   count if you state one.
+5. `python -m pytest -q`, then `python build_all.py --country <CC>` must exit 0.
+
+## Rules that bite
+
+**An area CSV over `Consts.CHIRP_MAX_CHANNELS` (200) fails the build.** Country-wide CSVs
+are exempt, since they are expected to be too large to load as-is. A failing area needs a
+smaller radius or a split, not a raised limit: 200 is the radio's memory.
+
+**Area names must be ASCII and apostrophe-free**, because the name becomes a release asset
+filename. GitHub rewrites asset names it cannot store verbatim (accents stripped,
+apostrophe to `.`), the uploaded name then stops matching the local file, and the
+workflow's cleanup step deletes it as "no longer generated". That silently dropped 12 CSVs
+from `airac-2612`. `tests/test_areas.py` enforces this. Spaces are safe: `area_suffix()`
+turns them into underscores, which GitHub keeps. Reference cities are display-only and
+keep their accents.
+
+**OpenAIP publishes channel designators, not RF frequencies.** `channel_to_frequency()`
+converts them per ICAO Doc 9718 and emits 6-decimal MHz so the result lands on CHIRP's
+8.33 kHz grid; coarser rounding leaves CHIRP unable to find a valid tuning step. The
+function's docstring holds the mapping, the READMEs link the ICAO and Ofcom source
+documents, and `.trail/learnings/` records the two incidents behind the current behaviour.
+`TStep` stays `8.33` for EU airband.
+
+**`geopy` is here for `geodesic()` distances only.** Its geocoders were removed with the
+postal codes; adding one back reintroduces a CI dependency on Nominatim's 1 req/s policy,
+which blocks CI IPs.
+
+## Conventions
+
+- Constructor parameters are underscore-prefixed (`_country_code`, `_location`); plain
+  names elsewhere.
+- Constants live in the `Consts` class in `openaip_frequencies/consts.py`, with inline
+  comments explaining each magic number (OpenAIP type codes especially).
+- Module docstrings carry `Filename:` / `Description:` headers; methods use Google-style
+  `Args:` / `Returns:` / `Raises:`.
+- `ValueError` signals bad input (country code, location). Export downloads retry, then
+  fail loudly.
+- `loguru` for logging, disabled at package level and enabled by the consumer. Debug logs
+  state inclusion and exclusion decisions.
+- Lines run long here (the editor config used `--max-line-length=255`); match the file
+  rather than reflowing it.
+
+## The three READMEs
+
+`README.md`, `README.fr.md` and `README.de.md` are kept in step. Change one, change all
+three: translate prose and headings, and keep area names, country codes, coordinates,
+radii, CLI output blocks and file paths identical across them. Paste the CLI usage block
+from real `--help` output rather than editing it by hand.
+
+Tables are ordered by ISO country code, so the three languages and `areas.yaml` agree
+regardless of how each language spells a country.
+
+## Releases
+
+`airac.py` computes the current cycle; releases are tagged `airac-YYNN` and published on
+the cycle's effective date. The workflow runs daily and no-ops when the current cycle
+already has a release.
+
+- Push to `main`: regenerates everything and updates the current release's assets in
+  place, so merging changes what users download immediately.
+- Push to any other branch: builds and keeps the CSVs as a workflow artifact, publishing
+  nothing. Use this to check a country before merging.
+
+The release carries one set per country plus one per area. Assets that are no longer
+generated get deleted on each update, which is why asset names must match local filenames
+exactly.
+
 <!-- trail:start -->
 ## Trail — repo context graph
 

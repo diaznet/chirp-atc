@@ -1,56 +1,33 @@
 ---
 countries:
-  - name: "Great Britain"
-    country_code: "GB"
+  - name: "Austria"
+    country_code: "AT"
+  - name: "Belgium"
+    country_code: "BE"
     areas:
-      - name: "London and South East"
-        reference_city: "London"
-        latitude: 51.5074
-        longitude: -0.1278
-        radius: 150
-      - name: "Midlands"
-        reference_city: "Birmingham"
-        latitude: 52.4949
-        longitude: -1.8518
-        radius: 150
-      - name: "North West England"
-        reference_city: "Manchester"
-        latitude: 53.4425
-        longitude: -2.2325
-        radius: 150
-      - name: "Yorkshire and Humber"
-        reference_city: "Leeds"
-        latitude: 53.7974
-        longitude: -1.5438
-        radius: 150
-      - name: "North East England"
-        reference_city: "Newcastle upon Tyne"
-        latitude: 54.9738
-        longitude: -1.6132
-        radius: 150
-      - name: "South West England"
-        reference_city: "Bristol"
-        latitude: 51.4538
-        longitude: -2.5973
-        radius: 150
-      - name: "Wales"
-        reference_city: "Cardiff"
-        latitude: 51.4817
-        longitude: -3.1792
-        radius: 150
-      - name: "Scotland Central Belt"
-        reference_city: "Glasgow"
-        latitude: 55.8612
-        longitude: -4.2502
-        radius: 150
-      - name: "Scotland North"
-        reference_city: "Aberdeen"
-        latitude: 57.1482
-        longitude: -2.0928
-        radius: 150
+      - name: "Belgium"
+        reference_city: "Brussels"
+        latitude: 50.8469
+        longitude: 4.3667
+        radius: 100
   - name: "Switzerland"
     country_code: "CH"
     areas:
+      - name: "Basel-North"
+        reference_city: "Basel"
+        latitude: 47.564
+        longitude: 7.5836
+        radius: 50
+      - name: "Bern-Capital"
+        reference_city: "Bern"
+        latitude: 46.9458
+        longitude: 7.4461
+        radius: 50
+      - name: "Fribourg-Gruyere"
+        reference_city: "Fribourg"
+        latitude: 46.8035
+        longitude: 7.1556
+        radius: 50
       - name: "Geneva-Leman"
         reference_city: "Geneva"
         latitude: 46.1868
@@ -61,214 +38,34 @@ countries:
         latitude: 46.5538
         longitude: 6.6884
         radius: 50
-      - name: "Fribourg-Gruyere"
-        reference_city: "Fribourg"
-        latitude: 46.8035
-        longitude: 7.1556
+      - name: "Lucerne-Central"
+        reference_city: "Lucerne"
+        latitude: 47.0556
+        longitude: 8.3007
         radius: 50
       - name: "Neuchatel-Jura"
         reference_city: "Neuchatel"
         latitude: 46.9952
         longitude: 6.9313
         radius: 50
-      - name: "Bern-Capital"
-        reference_city: "Bern"
-        latitude: 46.9458
-        longitude: 7.4461
-        radius: 50
-      - name: "Basel-North"
-        reference_city: "Basel"
-        latitude: 47.564
-        longitude: 7.5836
+      - name: "Ticino-South"
+        reference_city: "Lugano"
+        latitude: 46.0068
+        longitude: 8.9505
         radius: 50
       - name: "Valais-Mountains"
         reference_city: "Sion"
         latitude: 46.2303
         longitude: 7.357
         radius: 50
-      - name: "Lucerne-Central"
-        reference_city: "Lucerne"
-        latitude: 47.0556
-        longitude: 8.3007
-        radius: 50
       - name: "Zurich-Metropolis"
         reference_city: "Zurich"
         latitude: 47.3726
         longitude: 8.5417
         radius: 50
-      - name: "Ticino-South"
-        reference_city: "Lugano"
-        latitude: 46.0068
-        longitude: 8.9505
-        radius: 50
-  - name: "France"
-    country_code: "FR"
-    areas:
-      - name: "Ile-de-France"
-        reference_city: "Orléans"
-        latitude: 47.9112
-        longitude: 1.9113
-        radius: 150
-      - name: "Normandie-Bretagne Est"
-        reference_city: "Saint-Lô"
-        latitude: 49.1199
-        longitude: -1.0883
-        radius: 150
-      - name: "Bretagne Ouest"
-        reference_city: "Quimper"
-        latitude: 47.997
-        longitude: -4.0911
-        radius: 150
-      - name: "Pays de la Loire"
-        reference_city: "Angers"
-        latitude: 47.4918
-        longitude: -0.5445
-        radius: 150
-      - name: "Poitou-Charentes"
-        reference_city: "Poitiers"
-        latitude: 46.5836
-        longitude: 0.3595
-        radius: 150
-      - name: "Bordeaux-Aquitaine"
-        reference_city: "Bordeaux"
-        latitude: 44.8375
-        longitude: -0.5874
-        radius: 150
-      - name: "Midi-Pyrenees"
-        reference_city: "Toulouse"
-        latitude: 43.6054
-        longitude: 1.44
-        radius: 150
-      - name: "Languedoc-Roussillon"
-        reference_city: "Montpellier"
-        latitude: 43.6078
-        longitude: 3.8856
-        radius: 150
-      - name: "Provence-Alpes-Cote-Azur"
-        reference_city: "Marseille"
-        latitude: 43.3276
-        longitude: 5.3867
-        radius: 150
-      - name: "Rhone-Alpes"
-        reference_city: "Lyon"
-        latitude: 45.7578
-        longitude: 4.832
-        radius: 150
-      - name: "Bourgogne-Franche-Comte"
-        reference_city: "Dijon"
-        latitude: 47.3229
-        longitude: 5.0375
-        radius: 150
-      - name: "Grand Est Ouest"
-        reference_city: "Nancy"
-        latitude: 48.6937
-        longitude: 6.1834
-        radius: 150
-      - name: "Grand Est Est"
-        reference_city: "Strasbourg"
-        latitude: 48.5977
-        longitude: 7.7858
-        radius: 150
-      - name: "Hauts-de-France Ouest"
-        reference_city: "Amiens"
-        latitude: 49.9004
-        longitude: 2.2897
-        radius: 150
-      - name: "Hauts-de-France Est"
-        reference_city: "Lille"
-        latitude: 50.6302
-        longitude: 3.0763
-        radius: 150
-  - name: "Belgium"
-    country_code: "BE"
-    areas:
-      - name: "Belgium"
-        reference_city: "Brussels"
-        latitude: 50.8469
-        longitude: 4.3667
-        radius: 100
-  - name: "Austria"
-    country_code: "AT"
-  - name: "Ireland"
-    country_code: "IE"
-  - name: "Portugal"
-    country_code: "PT"
-  - name: "Luxembourg"
-    country_code: "LU"
-  - name: "Netherlands"
-    country_code: "NL"
   - name: "Germany"
     country_code: "DE"
     areas:
-      - name: "Schleswig-Holstein-Hamburg"
-        reference_city: "Hamburg"
-        latitude: 53.5511
-        longitude: 9.9937
-        radius: 120
-      - name: "Nordfriesland"
-        reference_city: "Husum"
-        latitude: 54.4858
-        longitude: 9.0506
-        # Sylt, Foehr and the Danish border; too far north for Hamburg's area.
-        radius: 90
-      - name: "Mecklenburg-Vorpommern"
-        reference_city: "Rostock"
-        latitude: 54.0924
-        longitude: 12.0991
-        # Reaches Usedom (Heringsdorf) on the Baltic coast.
-        radius: 150
-      - name: "Berlin-Brandenburg"
-        reference_city: "Berlin"
-        latitude: 52.5200
-        longitude: 13.4050
-        radius: 120
-      - name: "Niedersachsen"
-        reference_city: "Hannover"
-        latitude: 52.3759
-        longitude: 9.7320
-        radius: 120
-      - name: "Weser-Ems"
-        reference_city: "Oldenburg"
-        latitude: 53.1435
-        longitude: 8.2146
-        # Covers East Frisia, its islands and the Osnabrueck area.
-        radius: 120
-      - name: "Nordrhein-Westfalen"
-        reference_city: "Düsseldorf"
-        latitude: 51.2277
-        longitude: 6.7735
-        radius: 120
-      - name: "Sachsen-Thueringen"
-        reference_city: "Leipzig"
-        latitude: 51.3397
-        longitude: 12.3731
-        radius: 120
-      - name: "Sachsen-Ost"
-        reference_city: "Dresden"
-        latitude: 51.0504
-        longitude: 13.7373
-        radius: 120
-      - name: "Thueringen"
-        reference_city: "Erfurt"
-        latitude: 50.9848
-        longitude: 11.0299
-        radius: 120
-      - name: "Nordhessen"
-        reference_city: "Kassel"
-        latitude: 51.3127
-        longitude: 9.4797
-        radius: 120
-      - name: "Hessen"
-        reference_city: "Frankfurt"
-        latitude: 50.1109
-        longitude: 8.6821
-        radius: 120
-      - name: "Rheinland-Pfalz-Saarland"
-        reference_city: "Mainz"
-        latitude: 49.9929
-        longitude: 8.2473
-        # Reaches the Eifel (Bitburg) and the Saar (Saarlouis).
-        radius: 150
       - name: "Baden-Wuerttemberg"
         reference_city: "Stuttgart"
         latitude: 48.7758
@@ -284,101 +81,93 @@ countries:
         latitude: 48.1351
         longitude: 11.5820
         radius: 120
-      - name: "Niederbayern"
-        reference_city: "Deggendorf"
-        latitude: 48.8333
-        longitude: 12.9667
+      - name: "Berlin-Brandenburg"
+        reference_city: "Berlin"
+        latitude: 52.5200
+        longitude: 13.4050
         radius: 120
       - name: "Bodensee-Allgaeu"
         reference_city: "Friedrichshafen"
         latitude: 47.6500
         longitude: 9.4800
         radius: 110
+      - name: "Hessen"
+        reference_city: "Frankfurt"
+        latitude: 50.1109
+        longitude: 8.6821
+        radius: 120
+      - name: "Mecklenburg-Vorpommern"
+        reference_city: "Rostock"
+        latitude: 54.0924
+        longitude: 12.0991
+        # Reaches Usedom (Heringsdorf) on the Baltic coast.
+        radius: 150
+      - name: "Niederbayern"
+        reference_city: "Deggendorf"
+        latitude: 48.8333
+        longitude: 12.9667
+        radius: 120
+      - name: "Niedersachsen"
+        reference_city: "Hannover"
+        latitude: 52.3759
+        longitude: 9.7320
+        radius: 120
+      - name: "Nordfriesland"
+        reference_city: "Husum"
+        latitude: 54.4858
+        longitude: 9.0506
+        # Sylt, Foehr and the Danish border; too far north for Hamburg's area.
+        radius: 90
+      - name: "Nordhessen"
+        reference_city: "Kassel"
+        latitude: 51.3127
+        longitude: 9.4797
+        radius: 120
+      - name: "Nordrhein-Westfalen"
+        reference_city: "Düsseldorf"
+        latitude: 51.2277
+        longitude: 6.7735
+        radius: 120
+      - name: "Rheinland-Pfalz-Saarland"
+        reference_city: "Mainz"
+        latitude: 49.9929
+        longitude: 8.2473
+        # Reaches the Eifel (Bitburg) and the Saar (Saarlouis).
+        radius: 150
+      - name: "Sachsen-Ost"
+        reference_city: "Dresden"
+        latitude: 51.0504
+        longitude: 13.7373
+        radius: 120
+      - name: "Sachsen-Thueringen"
+        reference_city: "Leipzig"
+        latitude: 51.3397
+        longitude: 12.3731
+        radius: 120
+      - name: "Schleswig-Holstein-Hamburg"
+        reference_city: "Hamburg"
+        latitude: 53.5511
+        longitude: 9.9937
+        radius: 120
       - name: "Suedbaden"
         reference_city: "Freiburg"
         latitude: 47.9990
         longitude: 7.8421
         radius: 110
-  - name: "Italy"
-    country_code: "IT"
-    areas:
-      - name: "Nord-Ovest"
-        reference_city: "Milano"
-        latitude: 45.4642
-        longitude: 9.1900
-        radius: 150
-      - name: "Piemonte-Liguria"
-        reference_city: "Torino"
-        latitude: 45.0703
-        longitude: 7.6869
-        radius: 150
-      - name: "Nord-Est"
-        reference_city: "Venezia"
-        latitude: 45.4408
-        longitude: 12.3155
-        radius: 150
-      - name: "Centro"
-        reference_city: "Firenze"
-        latitude: 43.7696
-        longitude: 11.2558
-        radius: 150
-      - name: "Roma"
-        reference_city: "Roma"
-        latitude: 41.9028
-        longitude: 12.4964
-        radius: 150
-      - name: "Abruzzo-Marche"
-        reference_city: "Pescara"
-        latitude: 42.4618
-        longitude: 14.2161
-        radius: 150
-      - name: "Campania-Molise"
-        reference_city: "Napoli"
-        latitude: 40.8518
-        longitude: 14.2681
-        radius: 150
-      - name: "Puglia"
-        reference_city: "Bari"
-        latitude: 41.1171
-        longitude: 16.8719
-        # Reaches the tip of Salento (Lecce, Melpignano).
-        radius: 180
-      - name: "Calabria-Basilicata"
-        reference_city: "Lamezia Terme"
-        latitude: 38.9650
-        longitude: 16.2600
-        radius: 150
-      - name: "Sicilia"
-        reference_city: "Enna"
-        latitude: 37.5667
-        longitude: 14.2667
-        # Centred inland to cover the island, and far enough to reach
-        # Pantelleria and Lampedusa.
-        radius: 280
-      - name: "Sardegna"
-        reference_city: "Oristano"
-        latitude: 39.9000
-        longitude: 9.1000
-        radius: 180
+      - name: "Thueringen"
+        reference_city: "Erfurt"
+        latitude: 50.9848
+        longitude: 11.0299
+        radius: 120
+      - name: "Weser-Ems"
+        reference_city: "Oldenburg"
+        latitude: 53.1435
+        longitude: 8.2146
+        # Covers East Frisia, its islands and the Osnabrueck area.
+        radius: 120
   - name: "Spain"
     country_code: "ES"
     areas:
-      - name: "Madrid-Centro"
-        reference_city: "Madrid"
-        latitude: 40.4168
-        longitude: -3.7038
-        # Reaches Ciudad Real and La Mancha to the south.
-        radius: 200
-      - name: "Cataluna"
-        reference_city: "Barcelona"
-        latitude: 41.3874
-        longitude: 2.1686
-        radius: 150
-      - name: "Levante"
-        reference_city: "Valencia"
-        latitude: 39.4699
-        longitude: -0.3763
-        radius: 150
       - name: "Andalucia Occidental"
         reference_city: "Sevilla"
         latitude: 37.3891
@@ -390,45 +179,20 @@ countries:
         longitude: -4.4214
         # Reaches Granada, Jaen and across the sea to Melilla.
         radius: 220
-      - name: "Pais Vasco-Cantabria"
-        reference_city: "Bilbao"
-        latitude: 43.2630
-        longitude: -2.9350
-        radius: 150
-      - name: "Galicia"
-        reference_city: "A Coruña"
-        latitude: 43.3623
-        longitude: -8.4115
-        radius: 150
       - name: "Aragon-Navarra"
         reference_city: "Zaragoza"
         latitude: 41.6488
         longitude: -0.8891
-        radius: 150
-      - name: "Baleares"
-        reference_city: "Palma"
-        latitude: 39.5696
-        longitude: 2.6502
-        radius: 150
-      - name: "Murcia-Almeria"
-        reference_city: "Murcia"
-        latitude: 37.9922
-        longitude: -1.1307
-        radius: 150
-      - name: "Castilla y Leon"
-        reference_city: "Valladolid"
-        latitude: 41.6523
-        longitude: -4.7245
         radius: 150
       - name: "Asturias-Leon"
         reference_city: "Oviedo"
         latitude: 43.3619
         longitude: -5.8494
         radius: 150
-      - name: "Extremadura"
-        reference_city: "Mérida"
-        latitude: 38.9165
-        longitude: -6.3436
+      - name: "Baleares"
+        reference_city: "Palma"
+        latitude: 39.5696
+        longitude: 2.6502
         radius: 150
       - name: "Canarias"
         reference_city: "Las Palmas"
@@ -437,3 +201,239 @@ countries:
         # Centred between Tenerife and Gran Canaria to span the archipelago,
         # from La Palma in the west to Lanzarote in the east.
         radius: 250
+      - name: "Castilla y Leon"
+        reference_city: "Valladolid"
+        latitude: 41.6523
+        longitude: -4.7245
+        radius: 150
+      - name: "Cataluna"
+        reference_city: "Barcelona"
+        latitude: 41.3874
+        longitude: 2.1686
+        radius: 150
+      - name: "Extremadura"
+        reference_city: "Mérida"
+        latitude: 38.9165
+        longitude: -6.3436
+        radius: 150
+      - name: "Galicia"
+        reference_city: "A Coruña"
+        latitude: 43.3623
+        longitude: -8.4115
+        radius: 150
+      - name: "Levante"
+        reference_city: "Valencia"
+        latitude: 39.4699
+        longitude: -0.3763
+        radius: 150
+      - name: "Madrid-Centro"
+        reference_city: "Madrid"
+        latitude: 40.4168
+        longitude: -3.7038
+        # Reaches Ciudad Real and La Mancha to the south.
+        radius: 200
+      - name: "Murcia-Almeria"
+        reference_city: "Murcia"
+        latitude: 37.9922
+        longitude: -1.1307
+        radius: 150
+      - name: "Pais Vasco-Cantabria"
+        reference_city: "Bilbao"
+        latitude: 43.2630
+        longitude: -2.9350
+        radius: 150
+  - name: "France"
+    country_code: "FR"
+    areas:
+      - name: "Bordeaux-Aquitaine"
+        reference_city: "Bordeaux"
+        latitude: 44.8375
+        longitude: -0.5874
+        radius: 150
+      - name: "Bourgogne-Franche-Comte"
+        reference_city: "Dijon"
+        latitude: 47.3229
+        longitude: 5.0375
+        radius: 150
+      - name: "Bretagne Ouest"
+        reference_city: "Quimper"
+        latitude: 47.997
+        longitude: -4.0911
+        radius: 150
+      - name: "Grand Est Est"
+        reference_city: "Strasbourg"
+        latitude: 48.5977
+        longitude: 7.7858
+        radius: 150
+      - name: "Grand Est Ouest"
+        reference_city: "Nancy"
+        latitude: 48.6937
+        longitude: 6.1834
+        radius: 150
+      - name: "Hauts-de-France Est"
+        reference_city: "Lille"
+        latitude: 50.6302
+        longitude: 3.0763
+        radius: 150
+      - name: "Hauts-de-France Ouest"
+        reference_city: "Amiens"
+        latitude: 49.9004
+        longitude: 2.2897
+        radius: 150
+      - name: "Ile-de-France"
+        reference_city: "Orléans"
+        latitude: 47.9112
+        longitude: 1.9113
+        radius: 150
+      - name: "Languedoc-Roussillon"
+        reference_city: "Montpellier"
+        latitude: 43.6078
+        longitude: 3.8856
+        radius: 150
+      - name: "Midi-Pyrenees"
+        reference_city: "Toulouse"
+        latitude: 43.6054
+        longitude: 1.44
+        radius: 150
+      - name: "Normandie-Bretagne Est"
+        reference_city: "Saint-Lô"
+        latitude: 49.1199
+        longitude: -1.0883
+        radius: 150
+      - name: "Pays de la Loire"
+        reference_city: "Angers"
+        latitude: 47.4918
+        longitude: -0.5445
+        radius: 150
+      - name: "Poitou-Charentes"
+        reference_city: "Poitiers"
+        latitude: 46.5836
+        longitude: 0.3595
+        radius: 150
+      - name: "Provence-Alpes-Cote-Azur"
+        reference_city: "Marseille"
+        latitude: 43.3276
+        longitude: 5.3867
+        radius: 150
+      - name: "Rhone-Alpes"
+        reference_city: "Lyon"
+        latitude: 45.7578
+        longitude: 4.832
+        radius: 150
+  - name: "Great Britain"
+    country_code: "GB"
+    areas:
+      - name: "London and South East"
+        reference_city: "London"
+        latitude: 51.5074
+        longitude: -0.1278
+        radius: 150
+      - name: "Midlands"
+        reference_city: "Birmingham"
+        latitude: 52.4949
+        longitude: -1.8518
+        radius: 150
+      - name: "North East England"
+        reference_city: "Newcastle upon Tyne"
+        latitude: 54.9738
+        longitude: -1.6132
+        radius: 150
+      - name: "North West England"
+        reference_city: "Manchester"
+        latitude: 53.4425
+        longitude: -2.2325
+        radius: 150
+      - name: "Scotland Central Belt"
+        reference_city: "Glasgow"
+        latitude: 55.8612
+        longitude: -4.2502
+        radius: 150
+      - name: "Scotland North"
+        reference_city: "Aberdeen"
+        latitude: 57.1482
+        longitude: -2.0928
+        radius: 150
+      - name: "South West England"
+        reference_city: "Bristol"
+        latitude: 51.4538
+        longitude: -2.5973
+        radius: 150
+      - name: "Wales"
+        reference_city: "Cardiff"
+        latitude: 51.4817
+        longitude: -3.1792
+        radius: 150
+      - name: "Yorkshire and Humber"
+        reference_city: "Leeds"
+        latitude: 53.7974
+        longitude: -1.5438
+        radius: 150
+  - name: "Ireland"
+    country_code: "IE"
+  - name: "Italy"
+    country_code: "IT"
+    areas:
+      - name: "Abruzzo-Marche"
+        reference_city: "Pescara"
+        latitude: 42.4618
+        longitude: 14.2161
+        radius: 150
+      - name: "Calabria-Basilicata"
+        reference_city: "Lamezia Terme"
+        latitude: 38.9650
+        longitude: 16.2600
+        radius: 150
+      - name: "Campania-Molise"
+        reference_city: "Napoli"
+        latitude: 40.8518
+        longitude: 14.2681
+        radius: 150
+      - name: "Centro"
+        reference_city: "Firenze"
+        latitude: 43.7696
+        longitude: 11.2558
+        radius: 150
+      - name: "Nord-Est"
+        reference_city: "Venezia"
+        latitude: 45.4408
+        longitude: 12.3155
+        radius: 150
+      - name: "Nord-Ovest"
+        reference_city: "Milano"
+        latitude: 45.4642
+        longitude: 9.1900
+        radius: 150
+      - name: "Piemonte-Liguria"
+        reference_city: "Torino"
+        latitude: 45.0703
+        longitude: 7.6869
+        radius: 150
+      - name: "Puglia"
+        reference_city: "Bari"
+        latitude: 41.1171
+        longitude: 16.8719
+        # Reaches the tip of Salento (Lecce, Melpignano).
+        radius: 180
+      - name: "Roma"
+        reference_city: "Roma"
+        latitude: 41.9028
+        longitude: 12.4964
+        radius: 150
+      - name: "Sardegna"
+        reference_city: "Oristano"
+        latitude: 39.9000
+        longitude: 9.1000
+        radius: 180
+      - name: "Sicilia"
+        reference_city: "Enna"
+        latitude: 37.5667
+        longitude: 14.2667
+        # Centred inland to cover the island, and far enough to reach
+        # Pantelleria and Lampedusa.
+        radius: 280
+  - name: "Luxembourg"
+    country_code: "LU"
+  - name: "Netherlands"
+    country_code: "NL"
+  - name: "Portugal"
+    country_code: "PT"

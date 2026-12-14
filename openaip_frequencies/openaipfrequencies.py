@@ -38,7 +38,8 @@ def channel_to_frequency(channel_mhz: float) -> str:
     channel grid. Coarser rounding (e.g. 118.0083) puts the frequency off that
     grid, and CHIRP then finds no valid tuning step for it.
 
-    See references/Doc9718-Vol-II.md and references/understanding-8.33khz.md
+    Source documents are linked from the '8.33 kHz Channel Spacing' section of README.md
+    (ICAO Doc 9718 Vol II, and Ofcom's note on 8.33 kHz channel numbering).
     """
     khz = round(channel_mhz * 1000)
     remainder = khz % 25

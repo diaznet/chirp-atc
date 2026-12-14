@@ -16,6 +16,7 @@ Ce dépôt a pour but de générer des fichiers mémoire CHIRP à charger dans v
 - [CSV générés](#csv-générés)
     - [Tableau des pays](#tableau-des-pays)
     - [Tableau des zones](#tableau-des-zones)
+- [Tout régénérer](#tout-régénérer)
 - [get_frequencies.py](#get_frequenciespy)
     - [Fonctionnalités](#fonctionnalités)
     - [Installation](#installation)
@@ -46,18 +47,18 @@ ou filtrez dans CHIRP.
 
 | Pays            | Code | Listes de zones   |
 |-----------------|------|-------------------|
-| Grande-Bretagne | GB   | 9                 |
-| Suisse          | CH   | 10                |
-| France          | FR   | 15                |
-| Belgique        | BE   | 1                 |
 | Autriche        | AT   | country file only |
+| Belgique        | BE   | 1                 |
+| Suisse          | CH   | 10                |
+| Allemagne       | DE   | 19                |
+| Espagne         | ES   | 14                |
+| France          | FR   | 15                |
+| Grande-Bretagne | GB   | 9                 |
 | Irlande         | IE   | country file only |
-| Portugal        | PT   | country file only |
+| Italie          | IT   | 11                |
 | Luxembourg      | LU   | country file only |
 | Pays-Bas        | NL   | country file only |
-| Espagne         | ES   | 14                |
-| Italie          | IT   | 11                |
-| Allemagne       | DE   | 19                |
+| Portugal        | PT   | country file only |
 
 ## Tableau des zones
 
@@ -69,85 +70,110 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 
 | Pays            | Nom de la zone             | Coordonnées (lat, lon) | Rayon (km) | Ville de référence  |
 |-----------------|----------------------------|------------------------|------------|---------------------|
+| Belgique        | Belgium                    | 50.8469, 4.3667        | 100        | Bruxelles           |
+| Suisse          | Basel-North                | 47.564, 7.5836         | 50         | Bâle                |
+| Suisse          | Bern-Capital               | 46.9458, 7.4461        | 50         | Berne               |
+| Suisse          | Fribourg-Gruyere           | 46.8035, 7.1556        | 50         | Fribourg            |
 | Suisse          | Geneva-Leman               | 46.1868, 6.1283        | 50         | Genève              |
 | Suisse          | Lausanne-Vaud              | 46.5538, 6.6884        | 50         | Lausanne            |
-| Suisse          | Fribourg-Gruyere           | 46.8035, 7.1556        | 50         | Fribourg            |
-| Suisse          | Neuchatel-Jura             | 46.9952, 6.9313        | 50         | Neuchâtel           |
-| Suisse          | Bern-Capital               | 46.9458, 7.4461        | 50         | Berne               |
-| Suisse          | Basel-North                | 47.564, 7.5836         | 50         | Bâle                |
-| Suisse          | Valais-Mountains           | 46.2303, 7.357         | 50         | Sion                |
 | Suisse          | Lucerne-Central            | 47.0556, 8.3007        | 50         | Lucerne             |
-| Suisse          | Zurich-Metropolis          | 47.3726, 8.5417        | 50         | Zurich              |
+| Suisse          | Neuchatel-Jura             | 46.9952, 6.9313        | 50         | Neuchâtel           |
 | Suisse          | Ticino-South               | 46.0068, 8.9505        | 50         | Lugano              |
-| France          | Ile-de-France              | 47.9112, 1.9113        | 150        | Orléans             |
-| France          | Normandie-Bretagne Est     | 49.1199, -1.0883       | 150        | Saint-Lô            |
-| France          | Bretagne Ouest             | 47.997, -4.0911        | 150        | Quimper             |
-| France          | Pays de la Loire           | 47.4918, -0.5445       | 150        | Angers              |
-| France          | Poitou-Charentes           | 46.5836, 0.3595        | 150        | Poitiers            |
-| France          | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150        | Bordeaux            |
-| France          | Midi-Pyrenees              | 43.6054, 1.44          | 150        | Toulouse            |
-| France          | Languedoc-Roussillon       | 43.6078, 3.8856        | 150        | Montpellier         |
-| France          | Provence-Alpes-Cote-Azur   | 43.3276, 5.3867        | 150        | Marseille           |
-| France          | Rhone-Alpes                | 45.7578, 4.832         | 150        | Lyon                |
-| France          | Bourgogne-Franche-Comte    | 47.3229, 5.0375        | 150        | Dijon               |
-| France          | Grand Est Ouest            | 48.6937, 6.1834        | 150        | Nancy               |
-| France          | Grand Est Est              | 48.5977, 7.7858        | 150        | Strasbourg          |
-| France          | Hauts-de-France Ouest      | 49.9004, 2.2897        | 150        | Amiens              |
-| France          | Hauts-de-France Est        | 50.6302, 3.0763        | 150        | Lille               |
-| Grande-Bretagne | London and South East      | 51.5074, -0.1278       | 150        | Londres             |
-| Grande-Bretagne | Midlands                   | 52.4949, -1.8518       | 150        | Birmingham          |
-| Grande-Bretagne | North West England         | 53.4425, -2.2325       | 150        | Manchester          |
-| Grande-Bretagne | Yorkshire and Humber       | 53.7974, -1.5438       | 150        | Leeds               |
-| Grande-Bretagne | North East England         | 54.9738, -1.6132       | 150        | Newcastle upon Tyne |
-| Grande-Bretagne | South West England         | 51.4538, -2.5973       | 150        | Bristol             |
-| Grande-Bretagne | Wales                      | 51.4817, -3.1792       | 150        | Cardiff             |
-| Grande-Bretagne | Scotland Central Belt      | 55.8612, -4.2502       | 150        | Glasgow             |
-| Grande-Bretagne | Scotland North             | 57.1482, -2.0928       | 150        | Aberdeen            |
-| Belgique        | Belgium                    | 50.8469, 4.3667        | 100        | Bruxelles           |
-| Espagne         | Madrid-Centro              | 40.4168, -3.7038       | 200        | Madrid              |
-| Espagne         | Cataluna                   | 41.3874, 2.1686        | 150        | Barcelone           |
-| Espagne         | Levante                    | 39.4699, -0.3763       | 150        | Valence             |
-| Espagne         | Andalucia Occidental       | 37.3891, -5.9845       | 150        | Séville             |
-| Espagne         | Andalucia Oriental         | 36.7213, -4.4214       | 220        | Málaga              |
-| Espagne         | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150        | Bilbao              |
-| Espagne         | Galicia                    | 43.3623, -8.4115       | 150        | La Corogne          |
-| Espagne         | Aragon-Navarra             | 41.6488, -0.8891       | 150        | Saragosse           |
-| Espagne         | Baleares                   | 39.5696, 2.6502        | 150        | Palma               |
-| Espagne         | Murcia-Almeria             | 37.9922, -1.1307       | 150        | Murcie              |
-| Espagne         | Castilla y Leon            | 41.6523, -4.7245       | 150        | Valladolid          |
-| Espagne         | Asturias-Leon              | 43.3619, -5.8494       | 150        | Oviedo              |
-| Espagne         | Extremadura                | 38.9165, -6.3436       | 150        | Mérida              |
-| Espagne         | Canarias                   | 28.3000, -15.9000      | 250        | Las Palmas          |
-| Italie          | Nord-Ovest                 | 45.4642, 9.1900        | 150        | Milan               |
-| Italie          | Piemonte-Liguria           | 45.0703, 7.6869        | 150        | Turin               |
-| Italie          | Nord-Est                   | 45.4408, 12.3155       | 150        | Venise              |
-| Italie          | Centro                     | 43.7696, 11.2558       | 150        | Florence            |
-| Italie          | Roma                       | 41.9028, 12.4964       | 150        | Rome                |
-| Italie          | Abruzzo-Marche             | 42.4618, 14.2161       | 150        | Pescara             |
-| Italie          | Campania-Molise            | 40.8518, 14.2681       | 150        | Naples              |
-| Italie          | Puglia                     | 41.1171, 16.8719       | 180        | Bari                |
-| Italie          | Calabria-Basilicata        | 38.9650, 16.2600       | 150        | Lamezia Terme       |
-| Italie          | Sicilia                    | 37.5667, 14.2667       | 280        | Enna                |
-| Italie          | Sardegna                   | 39.9000, 9.1000        | 180        | Oristano            |
-| Allemagne       | Schleswig-Holstein-Hamburg | 53.5511, 9.9937        | 120        | Hambourg            |
-| Allemagne       | Nordfriesland              | 54.4858, 9.0506        | 90         | Husum               |
-| Allemagne       | Mecklenburg-Vorpommern     | 54.0924, 12.0991       | 150        | Rostock             |
-| Allemagne       | Berlin-Brandenburg         | 52.5200, 13.4050       | 120        | Berlin              |
-| Allemagne       | Niedersachsen              | 52.3759, 9.7320        | 120        | Hanovre             |
-| Allemagne       | Weser-Ems                  | 53.1435, 8.2146        | 120        | Oldenburg           |
-| Allemagne       | Nordrhein-Westfalen        | 51.2277, 6.7735        | 120        | Düsseldorf          |
-| Allemagne       | Sachsen-Thueringen         | 51.3397, 12.3731       | 120        | Leipzig             |
-| Allemagne       | Sachsen-Ost                | 51.0504, 13.7373       | 120        | Dresde              |
-| Allemagne       | Thueringen                 | 50.9848, 11.0299       | 120        | Erfurt              |
-| Allemagne       | Nordhessen                 | 51.3127, 9.4797        | 120        | Cassel              |
-| Allemagne       | Hessen                     | 50.1109, 8.6821        | 120        | Francfort           |
-| Allemagne       | Rheinland-Pfalz-Saarland   | 49.9929, 8.2473        | 150        | Mayence             |
+| Suisse          | Valais-Mountains           | 46.2303, 7.357         | 50         | Sion                |
+| Suisse          | Zurich-Metropolis          | 47.3726, 8.5417        | 50         | Zurich              |
 | Allemagne       | Baden-Wuerttemberg         | 48.7758, 9.1829        | 120        | Stuttgart           |
 | Allemagne       | Bayern-Nord                | 49.4521, 11.0767       | 120        | Nuremberg           |
 | Allemagne       | Bayern-Sued                | 48.1351, 11.5820       | 120        | Munich              |
-| Allemagne       | Niederbayern               | 48.8333, 12.9667       | 120        | Deggendorf          |
+| Allemagne       | Berlin-Brandenburg         | 52.5200, 13.4050       | 120        | Berlin              |
 | Allemagne       | Bodensee-Allgaeu           | 47.6500, 9.4800        | 110        | Friedrichshafen     |
+| Allemagne       | Hessen                     | 50.1109, 8.6821        | 120        | Francfort           |
+| Allemagne       | Mecklenburg-Vorpommern     | 54.0924, 12.0991       | 150        | Rostock             |
+| Allemagne       | Niederbayern               | 48.8333, 12.9667       | 120        | Deggendorf          |
+| Allemagne       | Niedersachsen              | 52.3759, 9.7320        | 120        | Hanovre             |
+| Allemagne       | Nordfriesland              | 54.4858, 9.0506        | 90         | Husum               |
+| Allemagne       | Nordhessen                 | 51.3127, 9.4797        | 120        | Cassel              |
+| Allemagne       | Nordrhein-Westfalen        | 51.2277, 6.7735        | 120        | Düsseldorf          |
+| Allemagne       | Rheinland-Pfalz-Saarland   | 49.9929, 8.2473        | 150        | Mayence             |
+| Allemagne       | Sachsen-Ost                | 51.0504, 13.7373       | 120        | Dresde              |
+| Allemagne       | Sachsen-Thueringen         | 51.3397, 12.3731       | 120        | Leipzig             |
+| Allemagne       | Schleswig-Holstein-Hamburg | 53.5511, 9.9937        | 120        | Hambourg            |
 | Allemagne       | Suedbaden                  | 47.9990, 7.8421        | 110        | Fribourg-en-Brisgau |
+| Allemagne       | Thueringen                 | 50.9848, 11.0299       | 120        | Erfurt              |
+| Allemagne       | Weser-Ems                  | 53.1435, 8.2146        | 120        | Oldenburg           |
+| Espagne         | Andalucia Occidental       | 37.3891, -5.9845       | 150        | Séville             |
+| Espagne         | Andalucia Oriental         | 36.7213, -4.4214       | 220        | Málaga              |
+| Espagne         | Aragon-Navarra             | 41.6488, -0.8891       | 150        | Saragosse           |
+| Espagne         | Asturias-Leon              | 43.3619, -5.8494       | 150        | Oviedo              |
+| Espagne         | Baleares                   | 39.5696, 2.6502        | 150        | Palma               |
+| Espagne         | Canarias                   | 28.3000, -15.9000      | 250        | Las Palmas          |
+| Espagne         | Castilla y Leon            | 41.6523, -4.7245       | 150        | Valladolid          |
+| Espagne         | Cataluna                   | 41.3874, 2.1686        | 150        | Barcelone           |
+| Espagne         | Extremadura                | 38.9165, -6.3436       | 150        | Mérida              |
+| Espagne         | Galicia                    | 43.3623, -8.4115       | 150        | La Corogne          |
+| Espagne         | Levante                    | 39.4699, -0.3763       | 150        | Valence             |
+| Espagne         | Madrid-Centro              | 40.4168, -3.7038       | 200        | Madrid              |
+| Espagne         | Murcia-Almeria             | 37.9922, -1.1307       | 150        | Murcie              |
+| Espagne         | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150        | Bilbao              |
+| France          | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150        | Bordeaux            |
+| France          | Bourgogne-Franche-Comte    | 47.3229, 5.0375        | 150        | Dijon               |
+| France          | Bretagne Ouest             | 47.997, -4.0911        | 150        | Quimper             |
+| France          | Grand Est Est              | 48.5977, 7.7858        | 150        | Strasbourg          |
+| France          | Grand Est Ouest            | 48.6937, 6.1834        | 150        | Nancy               |
+| France          | Hauts-de-France Est        | 50.6302, 3.0763        | 150        | Lille               |
+| France          | Hauts-de-France Ouest      | 49.9004, 2.2897        | 150        | Amiens              |
+| France          | Ile-de-France              | 47.9112, 1.9113        | 150        | Orléans             |
+| France          | Languedoc-Roussillon       | 43.6078, 3.8856        | 150        | Montpellier         |
+| France          | Midi-Pyrenees              | 43.6054, 1.44          | 150        | Toulouse            |
+| France          | Normandie-Bretagne Est     | 49.1199, -1.0883       | 150        | Saint-Lô            |
+| France          | Pays de la Loire           | 47.4918, -0.5445       | 150        | Angers              |
+| France          | Poitou-Charentes           | 46.5836, 0.3595        | 150        | Poitiers            |
+| France          | Provence-Alpes-Cote-Azur   | 43.3276, 5.3867        | 150        | Marseille           |
+| France          | Rhone-Alpes                | 45.7578, 4.832         | 150        | Lyon                |
+| Grande-Bretagne | London and South East      | 51.5074, -0.1278       | 150        | Londres             |
+| Grande-Bretagne | Midlands                   | 52.4949, -1.8518       | 150        | Birmingham          |
+| Grande-Bretagne | North East England         | 54.9738, -1.6132       | 150        | Newcastle upon Tyne |
+| Grande-Bretagne | North West England         | 53.4425, -2.2325       | 150        | Manchester          |
+| Grande-Bretagne | Scotland Central Belt      | 55.8612, -4.2502       | 150        | Glasgow             |
+| Grande-Bretagne | Scotland North             | 57.1482, -2.0928       | 150        | Aberdeen            |
+| Grande-Bretagne | South West England         | 51.4538, -2.5973       | 150        | Bristol             |
+| Grande-Bretagne | Wales                      | 51.4817, -3.1792       | 150        | Cardiff             |
+| Grande-Bretagne | Yorkshire and Humber       | 53.7974, -1.5438       | 150        | Leeds               |
+| Italie          | Abruzzo-Marche             | 42.4618, 14.2161       | 150        | Pescara             |
+| Italie          | Calabria-Basilicata        | 38.9650, 16.2600       | 150        | Lamezia Terme       |
+| Italie          | Campania-Molise            | 40.8518, 14.2681       | 150        | Naples              |
+| Italie          | Centro                     | 43.7696, 11.2558       | 150        | Florence            |
+| Italie          | Nord-Est                   | 45.4408, 12.3155       | 150        | Venise              |
+| Italie          | Nord-Ovest                 | 45.4642, 9.1900        | 150        | Milan               |
+| Italie          | Piemonte-Liguria           | 45.0703, 7.6869        | 150        | Turin               |
+| Italie          | Puglia                     | 41.1171, 16.8719       | 180        | Bari                |
+| Italie          | Roma                       | 41.9028, 12.4964       | 150        | Rome                |
+| Italie          | Sardegna                   | 39.9000, 9.1000        | 180        | Oristano            |
+| Italie          | Sicilia                    | 37.5667, 14.2667       | 280        | Enna                |
+
+# Tout régénérer
+
+`build_all.py` régénère en un seul processus tous les CSV déclarés dans `areas.yaml`, en ne
+téléchargeant qu'une fois chaque export OpenAIP, partagé entre les zones d'un même pays.
+C'est ce que la CI exécute.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+
+# Everything: one set per country, one per area
+python build_all.py --output-dir dist
+
+# A single country
+python build_all.py --country DE --output-dir dist
+
+# What a country's areas hold and which channels none of them covers, writing no files
+python build_all.py --country DE --report
+```
+
+Chaque liste de zone doit tenir dans les 200 canaux de la mémoire de la radio ; la
+génération échoue si l'une dépasse cette limite, donc une nouvelle zone doit avoir un rayon
+qui l'y maintient. Les listes couvrant tout un pays en sont exemptées : elles sont trop
+grandes par nature, utilisez donc une liste de zone ou filtrez dans CHIRP.
 
 # get_frequencies.py
 
