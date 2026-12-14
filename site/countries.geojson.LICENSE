@@ -1,0 +1,13 @@
+site/countries.geojson is filtered from Natural Earth's 50m admin-0 countries
+dataset (https://www.naturalearthdata.com/), via the community mirror at
+https://github.com/nvkelso/natural-earth-vector.
+
+Natural Earth is public domain. No permission is required to use it and no
+attribution is required, per https://www.naturalearthdata.com/about/terms-of-use/
+(credit given here anyway, for provenance).
+
+Filtering: see site/filter_borders.py. Only the 12 countries this project
+covers are kept, each trimmed to its parts within Europe and the Macaronesian
+islands (Canaries, Azores, Madeira); overseas territories elsewhere in the
+world (French Guiana, Mayotte, Reunion, Martinique, Guadeloupe, the Dutch
+Caribbean) are dropped.

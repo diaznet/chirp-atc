@@ -98,11 +98,30 @@ CSV exists in `dist/`, so the site can't link to a file `build_all.py` skipped f
 no frequencies, and the two builds can't drift apart. Pages deploys only when the workflow
 publishes a release (push to `main`, or a new AIRAC cycle), from the same `dist/` the
 release itself was built from; other branches get `_site` as a workflow artifact only.
+There is no separate workflow step per page type: `build_site.py` writes both the list and
+the map in one call, so adding a page type there needs no workflow change.
+
+Two page types per language, both showing the current AIRAC cycle linked to its release,
+and a link to the other page type:
+- `index.html`: one tile per country, Airports/Airspaces/area links, no JavaScript needed.
+- `map.html`: the same data on a Leaflet map over OpenStreetMap tiles
+  (`site/vendor/leaflet/`, BSD-2-Clause, vendored rather than CDN-loaded) and
+  `site/countries.geojson` (filtered from Natural Earth's public-domain 50m admin-0
+  countries, see `site/filter_borders.py`). Clicking a country's area shows that country's
+  files; clicking a pin shows just that area's. A circle shows an area's search radius but
+  is deliberately non-interactive (`interactive: false`), so a click anywhere inside it
+  still reaches the country underneath — only the pin itself is a distinct target. Use a
+  plain `L.icon()` for markers, not `L.Icon.Default`: the default class auto-detects its
+  image folder from `leaflet.css`'s computed style, which breaks under a project Pages
+  site's base path (observed: a doubled `.../images//vendor/leaflet/images/...` 404).
+  `map.html` fetches `data.json` and `countries.geojson` at runtime instead of embedding
+  them, so those heavier files are shared across all three languages rather than tripled.
 
 Source lives in `site/`: `i18n/{en,fr,de}.json` for every page string and country name,
-`flags/*.svg` (flag-icons, MIT, see `site/flags/LICENSE`), `style.css`. Adding a country
-needs an entry in all three `i18n/*.json` files and a `site/flags/{cc}.svg`;
-`tests/test_site.py` fails fast on either gap, parametrized over the real `areas.yaml`.
+`flags/*.svg` (flag-icons, MIT, see `site/flags/LICENSE`), `countries.geojson` (see its
+`.LICENSE` file), `style.css`. Adding a country needs an entry in all three `i18n/*.json`
+files, a `site/flags/{cc}.svg`, and a border in `site/countries.geojson`; `tests/test_site.py`
+fails fast on any of the three, parametrized over the real `areas.yaml`.
 
 Site links are absolute (`/chirp-atc/...`), matching how GitHub Pages serves a project
 site, not a user/org one. That means `file://` won't load them correctly; preview with

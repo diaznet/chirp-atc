@@ -8,6 +8,12 @@ the site never links to a file build_all.py skipped for having no
 frequencies. Every link points at a release's stable "latest" download URL,
 never at a specific AIRAC tag, so the site never needs rebuilding just
 because a new cycle was published.
+
+Two page types per language: index.html lists every country and area as
+plain HTML, map.html renders them with Leaflet on an OpenStreetMap
+background (site/countries.geojson, site/vendor/leaflet/). The map fetches
+data.json and countries.geojson at runtime instead of embedding them, so the
+heavier files are shared across all three languages rather than tripled.
 """
 
 import argparse
@@ -25,6 +31,7 @@ from chirp_model import csv_filename
 SITE_DIR = Path(__file__).resolve().parent / 'site'
 LANGUAGES = ('en', 'fr', 'de')
 RELEASE_BASE_URL = 'https://github.com/diaznet/chirp-atc/releases/latest/download'
+RELEASE_TAG_URL = 'https://github.com/diaznet/chirp-atc/releases/tag'
 
 
 def load_i18n() -> dict:
@@ -119,18 +126,26 @@ def render_tile(country: dict, i18n: dict, base_path: str) -> str:
     return '\n'.join(lines)
 
 
-def lang_url(lang: str, base_path: str) -> str:
-    return base_path + '/' if lang == 'en' else '{}/{}/'.format(base_path, lang)
+def lang_url(lang: str, base_path: str, page: str = '') -> str:
+    """URL of a given page ('' for the list page, 'map.html' for the map) in a language."""
+    root = base_path + '/' if lang == 'en' else '{}/{}/'.format(base_path, lang)
+    return root + page
 
 
-def render_nav(current_lang: str, i18n_by_lang: dict, base_path: str) -> str:
+def render_cycle_badge(i18n: dict, release_tag: str) -> str:
+    url = '{}/{}'.format(RELEASE_TAG_URL, release_tag)
+    return '<p class="cycle-badge">{} <a href="{}">{}</a></p>'.format(
+        html.escape(i18n['cycle_label']), html.escape(url), html.escape(release_tag))
+
+
+def render_nav(current_lang: str, i18n_by_lang: dict, base_path: str, page: str = '') -> str:
     items = []
     for lang in LANGUAGES:
         label = html.escape(i18n_by_lang[lang]['nav_langs'][lang])
         if lang == current_lang:
             items.append('<strong>{}</strong>'.format(label))
         else:
-            items.append('<a href="{}">{}</a>'.format(html.escape(lang_url(lang, base_path)), label))
+            items.append('<a href="{}">{}</a>'.format(html.escape(lang_url(lang, base_path, page)), label))
     return ' | '.join(items)
 
 
@@ -151,7 +166,9 @@ def render_index_html(countries: list, i18n: dict, i18n_by_lang: dict, base_path
     <a href="https://github.com/diaznet/chirp-atc">{back}</a>
   </div>
   <h1>{heading}</h1>
+  {cycle_badge}
   <p class="intro">{intro}</p>
+  <p class="page-switch"><a href="{map_url}">{switch_to_map}</a></p>
 </header>
 <main>
   <div class="grid">
@@ -170,9 +187,150 @@ def render_index_html(countries: list, i18n: dict, i18n_by_lang: dict, base_path
         nav=render_nav(i18n['lang'], i18n_by_lang, base_path),
         back=html.escape(i18n['back_to_project']),
         heading=html.escape(i18n['heading']),
+        cycle_badge=render_cycle_badge(i18n, release_tag),
         intro=html.escape(i18n['intro']),
+        map_url=html.escape(lang_url(i18n['lang'], base_path, 'map.html')),
+        switch_to_map=html.escape(i18n['switch_to_map']),
         tiles=tiles,
         footer=html.escape(i18n['footer'].format(tag=release_tag)),
+    )
+
+
+def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag: str) -> str:
+    """
+    The map page's static shell. It fetches data.json and countries.geojson at
+    runtime (shared, unchanged across languages) and renders markers/popups
+    with the small per-language dict embedded below, so no per-language copy
+    of the heavier files is needed.
+    """
+    client_i18n = json.dumps({
+        key: i18n[key] for key in ('countries', 'airports', 'airspaces',
+                                   'channel_singular', 'channel_plural', 'whole_country')
+    })
+    return """<!doctype html>
+<html lang="{html_lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="stylesheet" href="{base_path}/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="{base_path}/style.css">
+</head>
+<body>
+<header>
+  <div class="top-links">
+    <nav class="lang-switch">{nav}</nav>
+    <a href="https://github.com/diaznet/chirp-atc">{back}</a>
+  </div>
+  <h1>{heading}</h1>
+  {cycle_badge}
+  <p class="intro">{intro}</p>
+  <p class="page-switch"><a href="{list_url}">{switch_to_list}</a></p>
+</header>
+<main>
+  <div id="map"></div>
+</main>
+<footer>
+  <p>{footer}</p>
+</footer>
+<script src="{base_path}/vendor/leaflet/leaflet.js"></script>
+<script>
+(function () {{
+  var BASE_PATH = {base_path_json};
+  var RELEASE_BASE_URL = {release_base_url_json};
+  var I18N = {client_i18n};
+
+  // A plain L.icon(), not L.Icon.Default: the default class tries to detect its
+  // own image folder from leaflet.css's computed style, which under a project
+  // Pages site resolves to the wrong, doubled-up path.
+  var areaIcon = L.icon({{
+    iconUrl: BASE_PATH + '/vendor/leaflet/images/marker-icon.png',
+    iconRetinaUrl: BASE_PATH + '/vendor/leaflet/images/marker-icon-2x.png',
+    shadowUrl: BASE_PATH + '/vendor/leaflet/images/marker-shadow.png',
+    iconSize: [25, 41], iconAnchor: [12, 41],
+    popupAnchor: [1, -34], tooltipAnchor: [16, -28], shadowSize: [41, 41]
+  }});
+
+  function channelLabel(n) {{
+    return n + ' ' + (n === 1 ? I18N.channel_singular : I18N.channel_plural);
+  }}
+
+  function datasetListHtml(datasets) {{
+    return '<ul>' + datasets.map(function (ds) {{
+      var label = ds.type === 'airports' ? I18N.airports : I18N.airspaces;
+      var url = RELEASE_BASE_URL + '/' + ds.filename;
+      return '<li><a href="' + url + '">' + label + '</a> &middot; ' + channelLabel(ds.channels) + '</li>';
+    }}).join('') + '</ul>';
+  }}
+
+  function countryPopupHtml(country) {{
+    var name = I18N.countries[country.code] || country.code;
+    return '<strong>' + name + '</strong> (' + I18N.whole_country + ')' + datasetListHtml(country.datasets);
+  }}
+
+  function areaPopupHtml(area) {{
+    return '<strong>' + area.name + '</strong> (' + area.reference_city + ')' + datasetListHtml(area.datasets);
+  }}
+
+  var map = L.map('map', {{ minZoom: 3, maxZoom: 19 }}).setView([50, 9], 4);
+  L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }}).addTo(map);
+
+  Promise.all([
+    fetch(BASE_PATH + '/data.json').then(function (r) {{ return r.json(); }}),
+    fetch(BASE_PATH + '/countries.geojson').then(function (r) {{ return r.json(); }})
+  ]).then(function (results) {{
+    var data = results[0], borders = results[1];
+    var countriesByCode = {{}};
+    data.countries.forEach(function (c) {{ countriesByCode[c.code] = c; }});
+
+    L.geoJSON(borders, {{
+      style: {{ color: '#555', weight: 1, fillColor: '#3388ff', fillOpacity: 0.08 }},
+      onEachFeature: function (feature, layer) {{
+        var country = countriesByCode[feature.properties.code];
+        if (!country) return;
+        layer.on('mouseover', function () {{ layer.setStyle({{ fillOpacity: 0.35 }}); }});
+        layer.on('mouseout', function () {{ layer.setStyle({{ fillOpacity: 0.08 }}); }});
+        layer.on('click', function (e) {{
+          L.popup().setLatLng(e.latlng).setContent(countryPopupHtml(country)).openOn(map);
+        }});
+      }}
+    }}).addTo(map);
+
+    data.countries.forEach(function (country) {{
+      country.areas.forEach(function (area) {{
+        L.circle([area.latitude, area.longitude], {{
+          radius: area.radius_km * 1000,
+          color: '#d6336c', weight: 1, fillOpacity: 0.05, interactive: false
+        }}).addTo(map);
+        L.marker([area.latitude, area.longitude], {{ icon: areaIcon }})
+          .bindTooltip(area.name)
+          .bindPopup(areaPopupHtml(area))
+          .addTo(map);
+      }});
+    }});
+  }});
+}})();
+</script>
+</body>
+</html>
+""".format(
+        html_lang=i18n['html_lang'],
+        title=html.escape(i18n['map_page_title']),
+        base_path=base_path,
+        nav=render_nav(i18n['lang'], i18n_by_lang, base_path, 'map.html'),
+        back=html.escape(i18n['back_to_project']),
+        heading=html.escape(i18n['map_heading']),
+        cycle_badge=render_cycle_badge(i18n, release_tag),
+        intro=html.escape(i18n['map_intro']),
+        list_url=html.escape(lang_url(i18n['lang'], base_path)),
+        switch_to_list=html.escape(i18n['switch_to_list']),
+        footer=html.escape(i18n['footer'].format(tag=release_tag)),
+        base_path_json=json.dumps(base_path),
+        release_base_url_json=json.dumps(RELEASE_BASE_URL),
+        client_i18n=client_i18n,
     )
 
 
@@ -186,14 +344,18 @@ def build_site(areas_file: Path, dist_dir: Path, output_dir: Path, base_path: st
                      ignore=shutil.ignore_patterns('LICENSE'))
     shutil.copy(SITE_DIR / 'flags' / 'LICENSE', output_dir / 'flags' / 'LICENSE')
     shutil.copy(SITE_DIR / 'style.css', output_dir / 'style.css')
+    shutil.copy(SITE_DIR / 'countries.geojson', output_dir / 'countries.geojson')
+    shutil.copytree(SITE_DIR / 'vendor', output_dir / 'vendor', dirs_exist_ok=True)
     (output_dir / 'data.json').write_text(
         json.dumps({'release_tag': release_tag, 'countries': countries}, indent=2), encoding='utf-8')
 
     for lang, i18n in i18n_by_lang.items():
-        page = render_index_html(countries, i18n, i18n_by_lang, base_path, release_tag)
         page_dir = output_dir if lang == 'en' else output_dir / lang
         page_dir.mkdir(exist_ok=True)
-        (page_dir / 'index.html').write_text(page, encoding='utf-8')
+        (page_dir / 'index.html').write_text(
+            render_index_html(countries, i18n, i18n_by_lang, base_path, release_tag), encoding='utf-8')
+        (page_dir / 'map.html').write_text(
+            render_map_html(i18n, i18n_by_lang, base_path, release_tag), encoding='utf-8')
 
 
 def main() -> None:

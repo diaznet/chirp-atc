@@ -50,6 +50,33 @@ h1 {
   margin: 1rem 0;
 }
 
+.cycle-badge {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+
+.cycle-badge a {
+  font-weight: 600;
+}
+
+#map {
+  height: 70vh;
+  min-height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.leaflet-popup-content ul {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+.leaflet-popup-content li {
+  padding: 0.1rem 0;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
