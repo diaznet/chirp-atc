@@ -50,6 +50,7 @@ channels than a radio can store, so use an area list where one exists, or filter
 | France        | FR   | 15                |
 | Belgium       | BE   | 1                 |
 | Austria       | AT   | country file only |
+| Ireland       | IE   | country file only |
 
 ## Areas Table
 

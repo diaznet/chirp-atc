@@ -51,6 +51,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Frankreich     | FR   | 15                |
 | Belgien        | BE   | 1                 |
 | Österreich     | AT   | country file only |
+| Irland         | IE   | country file only |
 
 ## Gebiets-Tabelle
 
