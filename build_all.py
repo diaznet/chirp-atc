@@ -4,8 +4,7 @@ Description: Generate every CHIRP CSV defined in areas.yaml (one set per
 country, plus one set per area) in a single process.
 
 Each OpenAIP export is downloaded once and shared by all areas of a country.
-Areas are located by their 'latitude'/'longitude' in areas.yaml; the postal
-code is only geocoded when coordinates are missing.
+Areas are located by the 'latitude'/'longitude' they declare in areas.yaml.
 
 Exits non-zero if any file could not be generated, so CI never publishes a
 partial release.
@@ -28,11 +27,12 @@ def area_suffix(area: dict) -> str:
     return '_{}'.format(area['name'].replace(' ', '_'))
 
 
-def area_location(area: dict):
-    """(latitude, longitude) from areas.yaml, or None to geocode the postal code."""
-    if 'latitude' in area and 'longitude' in area:
+def area_location(area: dict) -> tuple:
+    """(latitude, longitude) from areas.yaml; every area must declare both."""
+    try:
         return (float(area['latitude']), float(area['longitude']))
-    return None
+    except KeyError as e:
+        raise ValueError("area '{}' has no {}".format(area.get('name', '?'), e.args[0])) from None
 
 
 def build(areas_file: Path, output_dir: Path, types: list) -> tuple:
@@ -49,7 +49,6 @@ def build(areas_file: Path, output_dir: Path, types: list) -> tuple:
         for area in country.get('areas', []):
             jobs.append((area_suffix(area), lambda area=area: OpenAIPFrequencies(
                 country_code,
-                area.get('reference_postal_code'),
                 area.get('radius'),
                 area_location(area))))
 

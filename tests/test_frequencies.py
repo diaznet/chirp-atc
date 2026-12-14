@@ -49,10 +49,15 @@ def geneva_20km():
     return OpenAIPFrequencies("CH", _radius=20, _location=GENEVA)
 
 
-def test_location_skips_geocoding_and_defaults_radius():
-    source = OpenAIPFrequencies("CH", "1200", _location=GENEVA)
+def test_location_defaults_radius():
+    source = OpenAIPFrequencies("CH", _location=GENEVA)
     assert source.location == GENEVA
     assert source.radius == OpenAIPFrequencies.get_default_radius()
+
+
+def test_location_is_coerced_to_a_float_tuple():
+    source = OpenAIPFrequencies("CH", _location=["46.2381", "6.1090"])
+    assert source.location == GENEVA
 
 
 def test_no_location_means_no_radius():
@@ -63,6 +68,18 @@ def test_no_location_means_no_radius():
 def test_invalid_country():
     with pytest.raises(ValueError):
         OpenAIPFrequencies("XX")
+
+
+@pytest.mark.parametrize("location", [
+    (46.2381,),                 # not a pair
+    (46.2381, 6.1090, 400),     # not a pair
+    (46.2381, "east"),          # not a number
+    (91.0, 6.1090),             # latitude out of range
+    (46.2381, 181.0),           # longitude out of range
+])
+def test_invalid_location(location):
+    with pytest.raises(ValueError):
+        OpenAIPFrequencies("CH", _location=location)
 
 
 def test_point_within_radius(geneva_20km):

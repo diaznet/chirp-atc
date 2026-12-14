@@ -12,8 +12,6 @@ import time
 import urllib.error
 import urllib.request
 from functools import lru_cache
-from geopy.geocoders import Nominatim
-from geopy.extra.rate_limiter import RateLimiter
 from geopy.distance import geodesic
 from shapely.errors import ShapelyError
 from shapely.geometry import Point, shape
@@ -78,44 +76,32 @@ def _fetch_export(url: str) -> bytes:
     raise AssertionError("unreachable")
 
 
-# Nominatim's usage policy allows at most one request per second.
-_geocode = RateLimiter(
-    Nominatim(user_agent="OpenAIPFrequencies class from chirp-atc (see https://github.com/diaznet/chirp-atc)").geocode,
-    min_delay_seconds=1.1,
-)
-
-
 class OpenAIPFrequencies:
     """
     OpenAIPFrequencies class for retrieving aviation frequencies from OpenAIP.
 
     Attributes:
         country_code (str): ISO alpha-2 country code.
-        postal_code (str, optional): Postal code for location-based filtering.
         radius (float, optional): Search radius in kilometers.
         location (tuple, optional): (latitude, longitude) of the search center.
 
     Methods:
         _validate_country_code(): Validates the provided country code.
+        _validate_location(): Validates the provided search center.
         _get_openaip_data(type: str) -> dict: Retrieves OpenAIP data for the given type.
-        _get_coordinates_from_postal_code() -> tuple: Gets latitude and longitude from a postal code.
         _is_within_radius(geometry: dict) -> bool: Checks if a location is within the specified radius.
         get_supported_types() -> Consts.OEAIP_SUPPORTED_TYPES: Returns the supported frequency types.
         get_default_radius() -> float: Returns the default radius for searches.
         get_frequencies(type_: Consts.OEAIP_SUPPORTED_TYPES) -> list: Retrieves filtered frequencies.
     """
-    def __init__(self, _country_code: str, _postal_code: str = None, _radius: float = None,
+    def __init__(self, _country_code: str, _radius: float = None,
                  _location: tuple = None) -> None:
         self.country_code = _country_code
         self._validate_country_code()
 
-        self.postal_code = _postal_code
-        if _location is not None:
-            self.location = tuple(_location)
-        elif self.postal_code:
-            self.location = self._get_coordinates_from_postal_code()
-        else:
-            self.location = None
+        self.location = tuple(_location) if _location is not None else None
+        if self.location is not None:
+            self._validate_location()
 
         if _radius:
             self.radius = _radius
@@ -156,24 +142,24 @@ class OpenAIPFrequencies:
             base_url=Consts.OEAIP_EXPORTS_BASE_URL, filename=filename)
         return json.loads(_fetch_export(url).decode("utf-8"))
 
-    def _get_coordinates_from_postal_code(self) -> tuple:
+    def _validate_location(self) -> None:
         """
-        Retrieves latitude and longitude based on the provided postal code.
-
-        Returns:
-            tuple: A tuple containing latitude and longitude.
+        Validates that the search center is a (latitude, longitude) pair in range,
+        and normalizes it to a tuple of floats.
 
         Raises:
-            ValueError: If the postal code is invalid.
+            ValueError: If the location is not a pair of valid coordinates.
         """
 
-        # 'postalcode' is the structured-query key Nominatim understands; unknown
-        # keys are silently ignored, which would geocode the whole country instead.
-        location = _geocode({'postalcode': self.postal_code, 'country': self.country_code})
-        if location:
-            return (location.latitude, location.longitude)
-        else:
-            raise ValueError(f"Invalid postal code: {self.postal_code}")
+        if len(self.location) != 2:
+            raise ValueError(f"Invalid location, expected (latitude, longitude): {self.location}")
+        try:
+            lat, lon = (float(value) for value in self.location)
+        except (TypeError, ValueError):
+            raise ValueError(f"Invalid location, coordinates must be numbers: {self.location}") from None
+        if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+            raise ValueError(f"Invalid location, coordinates out of range: {self.location}")
+        self.location = (lat, lon)
 
     def _is_within_radius(self, geometry) -> bool:
         """

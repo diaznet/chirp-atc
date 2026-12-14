@@ -12,7 +12,7 @@ chirp-atc/
 │   └── openaipfrequencies.py # Main class: fetch, parse, filter, convert frequencies
 ├── tests/                   # pytest suite (AIRAC, 8.33 kHz conversion, geo filtering)
 ├── airac.py                 # AIRAC cycle calculation (used by CI to tag releases)
-├── areas.yaml               # Area definitions (country, postal code, coordinates, radius)
+├── areas.yaml               # Area definitions (country, name, coordinates, radius)
 ├── build_all.py             # Batch generation of all CSVs from areas.yaml (used by CI)
 ├── chirp_model.py           # CHIRP CSV data model and file writer
 ├── get_frequencies.py       # CLI entry point (argparse-based)
@@ -24,14 +24,14 @@ chirp-atc/
 ## Core Components
 
 ### get_frequencies.py (CLI Entry Point)
-- Parses command-line arguments (country, type, postal code, radius, output format, suffix)
+- Parses command-line arguments (country, type, location, radius, output format, suffix)
 - Orchestrates the pipeline: fetch → filter → convert → output
 
 ### openaip_frequencies/ (Library Package)
 - **openaipfrequencies.py**: Main `OpenAIPFrequencies` class
   - Fetches JSON data from OpenAIP's public export storage (HTTPS)
   - Parses airport and airspace frequency data
-  - Applies geographic filtering (postal code + radius using geopy/shapely)
+  - Applies geographic filtering (coordinates + radius using geopy/shapely)
   - Converts 8.33 kHz channel designators to actual RF frequencies
 - **consts.py**: Configuration constants (export base URL, frequency type mappings, CHIRP field defaults)
 - **__init__.py**: Package-level exports
@@ -43,8 +43,8 @@ chirp-atc/
 
 ### areas.yaml (Configuration)
 - Declarative area definitions used by GitHub Actions workflow
-- Each area: country code, name, postal code, radius, reference city, latitude/longitude
-- Coordinates are fixed so CI doesn't depend on Nominatim; the postal code is only geocoded when they're missing
+- Each area: country code, name, radius, reference city, latitude/longitude
+- Every area must declare fixed `latitude`/`longitude`; there is no geocoding fallback, so CI never depends on a geocoding service
 
 ## Architectural Pattern
 Pipeline architecture: **Data Source (OpenAIP HTTPS exports) → Fetch → Parse → Filter (geo) → Convert (8.33kHz) → Format (CHIRP CSV) → Output**

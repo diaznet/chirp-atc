@@ -44,17 +44,19 @@ def main() -> None:
                         help='Types of frequencies. Supported values are {}. Defaults to all.'.format(supported_frequency_types_str),
                         nargs='+'
                         )
-    parser.add_argument('-p', '--postal-code',
+    parser.add_argument('-l', '--location',
                         required=False,
-                        default=[],
-                        type=str,
-                        help='Postal code, to narrow down the output to a specifc area.',
-                        nargs='+'
+                        default=None,
+                        type=float,
+                        help='Latitude and longitude of a search center, to narrow down the output to a specific area. Repeat the option to pair one center with each country.',
+                        nargs=2,
+                        action='append',
+                        metavar=('LAT', 'LON')
                         )
     parser.add_argument('-r', '--radius',
                         required=False,
                         type=float,
-                        help='Radius in kilometers around postal code, to narrow down the output to a specifc area. If postal code is specified, default is {}.'.format(default_radius)
+                        help='Radius in kilometers around the search center, to narrow down the output to a specific area. If a location is specified, default is {}.'.format(default_radius)
                         )
     parser.add_argument('-o', '--output',
                         required=False,
@@ -86,8 +88,8 @@ def main() -> None:
     else:
         logger.add(sys.stderr, level='INFO')
 
-    for country, postal_code in zip_longest(args.country, args.postal_code, fillvalue=None):
-        freq = OpenAIPFrequencies(country, postal_code, args.radius)
+    for country, location in zip_longest(args.country, args.location or [], fillvalue=None):
+        freq = OpenAIPFrequencies(country, args.radius, location)
         for type in args.type:
             frequencies = freq.get_frequencies(type)
             if args.output == "Console-JSON":
