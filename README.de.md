@@ -52,6 +52,7 @@ Gebietsliste oder filtern Sie in CHIRP.
 | Belgien        | BE   | 1                 |
 | Österreich     | AT   | country file only |
 | Irland         | IE   | country file only |
+| Portugal       | PT   | country file only |
 
 ## Gebiets-Tabelle
 
