@@ -10,7 +10,7 @@ chirp-atc/
 │   ├── __init__.py          # Package exports
 │   ├── consts.py            # Constants (export base URL, frequency types, CHIRP defaults)
 │   └── openaipfrequencies.py # Main class: fetch, parse, filter, convert frequencies
-├── tests/                   # pytest suite (AIRAC, 8.33 kHz conversion, geo filtering)
+├── tests/                   # pytest suite (AIRAC, 8.33 kHz conversion, geo filtering, areas.yaml validation)
 ├── airac.py                 # AIRAC cycle calculation (used by CI to tag releases)
 ├── areas.yaml               # Area definitions (country, name, coordinates, radius)
 ├── build_all.py             # Batch generation of all CSVs from areas.yaml (used by CI)
@@ -54,4 +54,6 @@ Pipeline architecture: **Data Source (OpenAIP HTTPS exports) → Fetch → Parse
 - The workflow runs daily but only generates/publishes on a schedule when release `airac-YYNN` doesn't exist yet
 - Push to main updates the current cycle's release in place (`gh release upload --clobber`); other branches upload workflow artifacts only
 - `build_all.py` generates all country and area CSVs from areas.yaml in one process (each export downloaded once) and exits non-zero on any failure
+- An area CSV over `CHIRP_MAX_CHANNELS` (200) is a build failure, not a warning; country-wide CSVs are exempt
+- `--country CC` builds a subset, `--report` prints per-area channel counts and the channels no area covers
 - Tests live in `tests/` (pytest) and run before generation

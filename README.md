@@ -14,6 +14,7 @@ This repository aims to generate CHIRP memory files to be loaded in your Quanshe
 # Table of contents
 
 - [Generated CSVs](#generated-csvs)
+    - [Countries Table](#countries-table)
     - [Areas Table](#areas-table)
 - [get_frequencies.py](#get_frequencies.py)
     - [Features](#features)
@@ -37,9 +38,23 @@ There is a set per country, and a set per specific area (see [below](#areas-tabl
 
 For more CSVs, pull-request or open an issue.
 
+## Countries Table
+
+One set of CSVs is generated per country below. A country-wide list usually holds more
+channels than a radio can store, so use an area list where one exists, or filter in CHIRP.
+
+| Country       | Code | Area lists |
+|---------------|------|------------|
+| Great Britain | GB   | 9          |
+| Switzerland   | CH   | 10         |
+| France        | FR   | 15         |
+| Belgium       | BE   | 1          |
+
 ## Areas Table
 
 Since old Quansheng radios can only handle around 200 frequencies in memory, I have created smaller, area-specific lists.
+
+Every area list is checked at build time and fails the build if it exceeds the radio's 200-channel memory.
 
 The following table represents the currently areas-specific generated CSVs:
 
