@@ -53,6 +53,7 @@ ou filtrez dans CHIRP.
 | Autriche        | AT   | country file only |
 | Irlande         | IE   | country file only |
 | Portugal        | PT   | country file only |
+| Luxembourg      | LU   | country file only |
 
 ## Tableau des zones
 

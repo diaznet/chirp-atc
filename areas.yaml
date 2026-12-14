@@ -193,3 +193,5 @@ countries:
     country_code: "IE"
   - name: "Portugal"
     country_code: "PT"
+  - name: "Luxembourg"
+    country_code: "LU"

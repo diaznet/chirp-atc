@@ -52,6 +52,7 @@ channels than a radio can store, so use an area list where one exists, or filter
 | Austria       | AT   | country file only |
 | Ireland       | IE   | country file only |
 | Portugal      | PT   | country file only |
+| Luxembourg    | LU   | country file only |
 
 ## Areas Table
 
