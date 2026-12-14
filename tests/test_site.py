@@ -215,6 +215,18 @@ def test_map_page_does_not_rely_on_leaflets_icon_path_autodetection(fixture_area
     assert "icon: areaIcon" in text
 
 
+def test_quick_links_jump_to_each_tile(fixture_areas, fixture_dist, tmp_path):
+    output = tmp_path / '_site'
+    build_site.build_site(fixture_areas, fixture_dist, output, release_tag='airac-9999')
+    for page in (output / 'index.html', output / 'fr' / 'index.html', output / 'de' / 'index.html'):
+        text = page.read_text(encoding='utf-8')
+        for code in ('AT', 'CH'):
+            assert 'href="#{}"'.format(code) in text, '{}: no quick link to {}'.format(page, code)
+            assert 'id="{}"'.format(code) in text, '{}: quick link to {} has no matching tile'.format(page, code)
+    # map.html has no tiles, so it must not carry this nav.
+    assert 'quick-links' not in (output / 'map.html').read_text(encoding='utf-8')
+
+
 def test_cycle_badge_links_to_the_release(fixture_areas, fixture_dist, tmp_path):
     output = tmp_path / '_site'
     build_site.build_site(fixture_areas, fixture_dist, output, release_tag='airac-9999')

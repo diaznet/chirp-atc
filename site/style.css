@@ -50,6 +50,14 @@ h1 {
   margin: 1rem 0;
 }
 
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 0;
+}
+
 .cycle-badge {
   font-size: 0.9rem;
   color: var(--muted);

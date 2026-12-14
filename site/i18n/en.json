@@ -7,6 +7,7 @@
   "intro": "Pick a country below for its CHIRP memory files. Links always point to the latest release.",
   "back_to_project": "← Back to the project",
   "cycle_label": "Current cycle:",
+  "jump_to_country": "Jump to a country",
   "switch_to_map": "Prefer choosing on a map?",
   "switch_to_list": "Prefer choosing on a list?",
   "map_page_title": "chirp-atc — Choose on a map",
