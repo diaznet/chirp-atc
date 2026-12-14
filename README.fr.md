@@ -32,7 +32,7 @@ Ce dépôt a pour but de générer des fichiers mémoire CHIRP à charger dans v
 Les CSV générés sont disponibles dans l'onglet « Releases » de ce dépôt. Les publications suivent le cycle [AIRAC](https://fr.wikipedia.org/wiki/Publication_d%27information_a%C3%A9ronautique) : une nouvelle release (par ex. `airac-2611`) est publiée tous les 28 jours, à la date d'entrée en vigueur du cycle.
 
 La dernière version de chaque fichier est toujours disponible via un lien stable, par exemple :
-`https://github.com/diaznet/chirp-atc/releases/latest/download/CH_AIRPORTS_GENEVA-LEMAN.CSV`
+`https://github.com/diaznet/chirp-atc/releases/latest/download/FR_AIRPORTS_CORSE.CSV`
 
 À noter : les données proviennent d'OpenAIP, une base de données communautaire qui n'est elle-même pas mise à jour selon le calendrier AIRAC.
 
@@ -46,20 +46,20 @@ Un jeu de CSV est généré pour chacun des pays ci-dessous. Une liste couvrant 
 dépasse généralement la mémoire d'une radio : utilisez une liste de zone lorsqu'elle existe,
 ou filtrez dans CHIRP.
 
-| Pays            | Code | Listes de zones   |
-|-----------------|------|-------------------|
-| Autriche        | AT   | country file only |
-| Belgique        | BE   | 1                 |
-| Suisse          | CH   | 10                |
-| Allemagne       | DE   | 19                |
-| Espagne         | ES   | 14                |
-| France          | FR   | 19                |
-| Grande-Bretagne | GB   | 9                 |
-| Irlande         | IE   | country file only |
-| Italie          | IT   | 11                |
-| Luxembourg      | LU   | country file only |
-| Pays-Bas        | NL   | country file only |
-| Portugal        | PT   | country file only |
+| Pays            | Code | Listes de zones         |
+|-----------------|------|-------------------------|
+| Autriche        | AT   | country file only       |
+| Belgique        | BE   | fichier pays uniquement |
+| Suisse          | CH   | fichier pays uniquement |
+| Allemagne       | DE   | 19                      |
+| Espagne         | ES   | 14                      |
+| France          | FR   | 19                      |
+| Grande-Bretagne | GB   | 9                       |
+| Irlande         | IE   | country file only       |
+| Italie          | IT   | 11                      |
+| Luxembourg      | LU   | country file only       |
+| Pays-Bas        | NL   | country file only       |
+| Portugal        | PT   | country file only       |
 
 ## Tableau des zones
 
@@ -90,7 +90,6 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Allemagne       | Suedbaden                  | 47.9990, 7.8421        | 110        | Fribourg-en-Brisgau |
 | Allemagne       | Thueringen                 | 50.9848, 11.0299       | 120        | Erfurt              |
 | Allemagne       | Weser-Ems                  | 53.1435, 8.2146        | 120        | Oldenburg           |
-| Belgique        | Belgium                    | 50.8469, 4.3667        | 100        | Bruxelles           |
 | Espagne         | Andalucia Occidental       | 37.3891, -5.9845       | 150        | Séville             |
 | Espagne         | Andalucia Oriental         | 36.7213, -4.4214       | 220        | Málaga              |
 | Espagne         | Aragon-Navarra             | 41.6488, -0.8891       | 150        | Saragosse           |
@@ -144,16 +143,6 @@ Le tableau suivant représente les CSV spécifiques aux zones actuellement gén�
 | Italie          | Roma                       | 41.9028, 12.4964       | 150        | Rome                |
 | Italie          | Sardegna                   | 39.9000, 9.1000        | 180        | Oristano            |
 | Italie          | Sicilia                    | 37.5667, 14.2667       | 280        | Enna                |
-| Suisse          | Basel-North                | 47.564, 7.5836         | 50         | Bâle                |
-| Suisse          | Bern-Capital               | 46.9458, 7.4461        | 50         | Berne               |
-| Suisse          | Fribourg-Gruyere           | 46.8035, 7.1556        | 50         | Fribourg            |
-| Suisse          | Geneva-Leman               | 46.1868, 6.1283        | 50         | Genève              |
-| Suisse          | Lausanne-Vaud              | 46.5538, 6.6884        | 50         | Lausanne            |
-| Suisse          | Lucerne-Central            | 47.0556, 8.3007        | 50         | Lucerne             |
-| Suisse          | Neuchatel-Jura             | 46.9952, 6.9313        | 50         | Neuchâtel           |
-| Suisse          | Ticino-South               | 46.0068, 8.9505        | 50         | Lugano              |
-| Suisse          | Valais-Mountains           | 46.2303, 7.357         | 50         | Sion                |
-| Suisse          | Zurich-Metropolis          | 47.3726, 8.5417        | 50         | Zurich              |
 
 # Tout régénérer
 

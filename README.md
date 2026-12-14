@@ -32,7 +32,7 @@ This repository aims to generate CHIRP memory files to be loaded in your Quanshe
 Generated CSVs are available in the release tab of this repository. Releases follow the [AIRAC](https://en.wikipedia.org/wiki/Aeronautical_Information_Publication) cycle: a new release (e.g. `airac-2611`) is published every 28 days, on the cycle's effective date.
 
 The latest version of any file is always available at a stable link, for example:
-`https://github.com/diaznet/chirp-atc/releases/latest/download/CH_AIRPORTS_GENEVA-LEMAN.CSV`
+`https://github.com/diaznet/chirp-atc/releases/latest/download/FR_AIRPORTS_CORSE.CSV`
 
 Note that the data comes from OpenAIP, a community-maintained database that is not itself updated on the AIRAC schedule.
 
@@ -48,8 +48,8 @@ channels than a radio can store, so use an area list where one exists, or filter
 | Country       | Code | Area lists        |
 |---------------|------|-------------------|
 | Austria       | AT   | country file only |
-| Belgium       | BE   | 1                 |
-| Switzerland   | CH   | 10                |
+| Belgium       | BE   | country file only |
+| Switzerland   | CH   | country file only |
 | Germany       | DE   | 19                |
 | Spain         | ES   | 14                |
 | France        | FR   | 19                |
@@ -70,7 +70,6 @@ The following table represents the currently areas-specific generated CSVs:
 
 | Country       | Area Name                  | Coordinates (lat, lon) | Radius (km) | Reference City      |
 |---------------|----------------------------|------------------------|-------------|---------------------|
-| Belgium       | Belgium                    | 50.8469, 4.3667        | 100         | Brussels            |
 | France        | Bordeaux-Aquitaine         | 44.8375, -0.5874       | 150         | Bordeaux            |
 | France        | Bourgogne-Franche-Comte    | 47.3229, 5.0375        | 150         | Dijon               |
 | France        | Bretagne Ouest             | 47.997, -4.0911        | 150         | Quimper             |
@@ -143,16 +142,6 @@ The following table represents the currently areas-specific generated CSVs:
 | Spain         | Madrid-Centro              | 40.4168, -3.7038       | 200         | Madrid              |
 | Spain         | Murcia-Almeria             | 37.9922, -1.1307       | 150         | Murcia              |
 | Spain         | Pais Vasco-Cantabria       | 43.2630, -2.9350       | 150         | Bilbao              |
-| Switzerland   | Basel-North                | 47.564, 7.5836         | 50          | Basel               |
-| Switzerland   | Bern-Capital               | 46.9458, 7.4461        | 50          | Bern                |
-| Switzerland   | Fribourg-Gruyere           | 46.8035, 7.1556        | 50          | Fribourg            |
-| Switzerland   | Geneva-Leman               | 46.1868, 6.1283        | 50          | Geneva              |
-| Switzerland   | Lausanne-Vaud              | 46.5538, 6.6884        | 50          | Lausanne            |
-| Switzerland   | Lucerne-Central            | 47.0556, 8.3007        | 50          | Lucerne             |
-| Switzerland   | Neuchatel-Jura             | 46.9952, 6.9313        | 50          | Neuchatel           |
-| Switzerland   | Ticino-South               | 46.0068, 8.9505        | 50          | Lugano              |
-| Switzerland   | Valais-Mountains           | 46.2303, 7.357         | 50          | Sion                |
-| Switzerland   | Zurich-Metropolis          | 47.3726, 8.5417        | 50          | Zurich              |
 
 # Regenerating everything
 
