@@ -44,12 +44,13 @@ Un jeu de CSV est généré pour chacun des pays ci-dessous. Une liste couvrant 
 dépasse généralement la mémoire d'une radio : utilisez une liste de zone lorsqu'elle existe,
 ou filtrez dans CHIRP.
 
-| Pays            | Code | Listes de zones |
-|-----------------|------|-----------------|
-| Grande-Bretagne | GB   | 9               |
-| Suisse          | CH   | 10              |
-| France          | FR   | 15              |
-| Belgique        | BE   | 1               |
+| Pays            | Code | Listes de zones   |
+|-----------------|------|-------------------|
+| Grande-Bretagne | GB   | 9                 |
+| Suisse          | CH   | 10                |
+| France          | FR   | 15                |
+| Belgique        | BE   | 1                 |
+| Autriche        | AT   | country file only |
 
 ## Tableau des zones
 

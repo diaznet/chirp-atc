@@ -44,12 +44,13 @@ Für jedes der folgenden Länder wird ein Satz CSVs erzeugt. Eine landesweite Li
 meist mehr Kanäle, als ein Funkgerät speichern kann: Verwenden Sie nach Möglichkeit eine
 Gebietsliste oder filtern Sie in CHIRP.
 
-| Land           | Code | Gebietslisten |
-|----------------|------|---------------|
-| Großbritannien | GB   | 9             |
-| Schweiz        | CH   | 10            |
-| Frankreich     | FR   | 15            |
-| Belgien        | BE   | 1             |
+| Land           | Code | Gebietslisten     |
+|----------------|------|-------------------|
+| Großbritannien | GB   | 9                 |
+| Schweiz        | CH   | 10                |
+| Frankreich     | FR   | 15                |
+| Belgien        | BE   | 1                 |
+| Österreich     | AT   | country file only |
 
 ## Gebiets-Tabelle
 
