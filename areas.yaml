@@ -1,11 +1,21 @@
 ---
 countries:
+  - name: "Albania"
+    country_code: "AL"
   - name: "Austria"
     country_code: "AT"
+  - name: "Bosnia and Herzegovina"
+    country_code: "BA"
   - name: "Belgium"
     country_code: "BE"
+  - name: "Bulgaria"
+    country_code: "BG"
   - name: "Switzerland"
     country_code: "CH"
+  - name: "Cyprus"
+    country_code: "CY"
+  - name: "Czechia"
+    country_code: "CZ"
   - name: "Germany"
     country_code: "DE"
     areas:
@@ -108,6 +118,10 @@ countries:
         longitude: 8.2146
         # Covers East Frisia, its islands and the Osnabrueck area.
         radius: 120
+  - name: "Denmark"
+    country_code: "DK"
+  - name: "Estonia"
+    country_code: "EE"
   - name: "Spain"
     country_code: "ES"
     areas:
@@ -185,6 +199,8 @@ countries:
         latitude: 43.2630
         longitude: -2.9350
         radius: 150
+  - name: "Finland"
+    country_code: "FI"
   - name: "France"
     country_code: "FR"
     areas:
@@ -368,8 +384,16 @@ countries:
         latitude: 53.7974
         longitude: -1.5438
         radius: 150
+  - name: "Greece"
+    country_code: "GR"
+  - name: "Croatia"
+    country_code: "HR"
+  - name: "Hungary"
+    country_code: "HU"
   - name: "Ireland"
     country_code: "IE"
+  - name: "Iceland"
+    country_code: "IS"
   - name: "Italy"
     country_code: "IT"
     areas:
@@ -431,9 +455,33 @@ countries:
         # Centred inland to cover the island, and far enough to reach
         # Pantelleria and Lampedusa.
         radius: 280
+  - name: "Lithuania"
+    country_code: "LT"
   - name: "Luxembourg"
     country_code: "LU"
+  - name: "Latvia"
+    country_code: "LV"
+  - name: "Moldova"
+    country_code: "MD"
+  - name: "North Macedonia"
+    country_code: "MK"
+  - name: "Malta"
+    country_code: "MT"
   - name: "Netherlands"
     country_code: "NL"
+  - name: "Norway"
+    country_code: "NO"
+  - name: "Poland"
+    country_code: "PL"
   - name: "Portugal"
     country_code: "PT"
+  - name: "Romania"
+    country_code: "RO"
+  - name: "Serbia"
+    country_code: "RS"
+  - name: "Sweden"
+    country_code: "SE"
+  - name: "Slovenia"
+    country_code: "SI"
+  - name: "Slovakia"
+    country_code: "SK"

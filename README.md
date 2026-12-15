@@ -49,20 +49,44 @@ For more CSVs, pull-request or open an issue.
 One set of CSVs is generated per country below. A country-wide list usually holds more
 channels than a radio can store, so use an area list where one exists, or filter in CHIRP.
 
-| Country       | Code | Area lists        |
-|---------------|------|-------------------|
-| Austria       | AT   | country file only |
-| Belgium       | BE   | country file only |
-| Switzerland   | CH   | country file only |
-| Germany       | DE   | 19                |
-| Spain         | ES   | 14                |
-| France        | FR   | 19                |
-| Great Britain | GB   | 14                |
-| Ireland       | IE   | country file only |
-| Italy         | IT   | 11                |
-| Luxembourg    | LU   | country file only |
-| Netherlands   | NL   | country file only |
-| Portugal      | PT   | country file only |
+| Country                | Code | Area lists        |
+|------------------------|------|-------------------|
+| Albania                | AL   | country file only |
+| Austria                | AT   | country file only |
+| Bosnia and Herzegovina | BA   | country file only |
+| Belgium                | BE   | country file only |
+| Bulgaria               | BG   | country file only |
+| Switzerland            | CH   | country file only |
+| Cyprus                 | CY   | country file only |
+| Czechia                | CZ   | country file only |
+| Germany                | DE   | 19                |
+| Denmark                | DK   | country file only |
+| Estonia                | EE   | country file only |
+| Spain                  | ES   | 14                |
+| Finland                | FI   | country file only |
+| France                 | FR   | 19                |
+| Great Britain          | GB   | 14                |
+| Greece                 | GR   | country file only |
+| Croatia                | HR   | country file only |
+| Hungary                | HU   | country file only |
+| Ireland                | IE   | country file only |
+| Iceland                | IS   | country file only |
+| Italy                  | IT   | 11                |
+| Lithuania              | LT   | country file only |
+| Luxembourg             | LU   | country file only |
+| Latvia                 | LV   | country file only |
+| Moldova                | MD   | country file only |
+| North Macedonia        | MK   | country file only |
+| Malta                  | MT   | country file only |
+| Netherlands            | NL   | country file only |
+| Norway                 | NO   | country file only |
+| Poland                 | PL   | country file only |
+| Portugal               | PT   | country file only |
+| Romania                | RO   | country file only |
+| Serbia                 | RS   | country file only |
+| Sweden                 | SE   | country file only |
+| Slovenia               | SI   | country file only |
+| Slovakia               | SK   | country file only |
 
 ## Areas Table
 

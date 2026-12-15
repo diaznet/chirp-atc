@@ -1,12 +1,15 @@
 """
 One-off: filter Natural Earth's 50m admin-0 countries (public domain) down to
-our 12 countries, dropping overseas territories far from Europe (French
-Guiana, Mayotte, Reunion, Martinique/Guadeloupe, the Dutch Caribbean) while
-keeping the Canaries, Azores, Madeira, the Balearics and Corsica/Sardinia/
-Sicily/Shetland, which all sit inside this box. Coordinates are rounded to
-4 decimals (~11 m), far finer than this map needs, to shrink the file.
-Not part of the normal build: re-run by hand only if the source improves, or a
-13th country needs adding. Re-download the source first:
+the countries this project covers, dropping overseas/Arctic exclaves far from
+mainland Europe (French Guiana, Mayotte, Reunion, Martinique/Guadeloupe, the
+Dutch Caribbean, Svalbard) while keeping the Canaries, Azores, Madeira, the
+Balearics, Corsica/Sardinia/Sicily/Shetland and the Greek islands, which all
+sit inside this box. Jan Mayen (Norway, ~71N 9W) is borderline and kept: it's
+genuinely Norwegian territory, not an unrelated overseas exclave, and its one
+small polygon does no harm. Coordinates are rounded to 4 decimals (~11 m),
+far finer than this map needs, to shrink the file.
+Not part of the normal build: re-run by hand only if the source improves, or
+a new country needs adding. Re-download the source first:
   curl -L -o /tmp/ne_50m.geojson \
     https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
 then point SOURCE below at it and run from the repo root.
@@ -15,7 +18,9 @@ import json
 
 SOURCE = '/tmp/ne_50m.geojson'
 
-CODES = {'AT', 'BE', 'CH', 'DE', 'ES', 'FR', 'GB', 'IE', 'IT', 'LU', 'NL', 'PT'}
+CODES = {'AL', 'AT', 'BA', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
+         'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LT', 'LU', 'LV',
+         'MD', 'MK', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK'}
 LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = -32, 40, 27, 72
 
 

@@ -51,20 +51,44 @@ Un jeu de CSV est généré pour chacun des pays ci-dessous. Une liste couvrant 
 dépasse généralement la mémoire d'une radio : utilisez une liste de zone lorsqu'elle existe,
 ou filtrez dans CHIRP.
 
-| Pays            | Code | Listes de zones         |
-|-----------------|------|-------------------------|
-| Autriche        | AT   | country file only       |
-| Belgique        | BE   | fichier pays uniquement |
-| Suisse          | CH   | fichier pays uniquement |
-| Allemagne       | DE   | 19                      |
-| Espagne         | ES   | 14                      |
-| France          | FR   | 19                      |
-| Grande-Bretagne | GB   | 14                      |
-| Irlande         | IE   | country file only       |
-| Italie          | IT   | 11                      |
-| Luxembourg      | LU   | country file only       |
-| Pays-Bas        | NL   | country file only       |
-| Portugal        | PT   | country file only       |
+| Pays               | Code | Listes de zones         |
+|--------------------|------|-------------------------|
+| Albanie            | AL   | fichier pays uniquement |
+| Autriche           | AT   | country file only       |
+| Bosnie-Herzégovine | BA   | fichier pays uniquement |
+| Belgique           | BE   | fichier pays uniquement |
+| Bulgarie           | BG   | fichier pays uniquement |
+| Suisse             | CH   | fichier pays uniquement |
+| Chypre             | CY   | fichier pays uniquement |
+| Tchéquie           | CZ   | fichier pays uniquement |
+| Allemagne          | DE   | 19                      |
+| Danemark           | DK   | fichier pays uniquement |
+| Estonie            | EE   | fichier pays uniquement |
+| Espagne            | ES   | 14                      |
+| Finlande           | FI   | fichier pays uniquement |
+| France             | FR   | 19                      |
+| Grande-Bretagne    | GB   | 14                      |
+| Grèce              | GR   | fichier pays uniquement |
+| Croatie            | HR   | fichier pays uniquement |
+| Hongrie            | HU   | fichier pays uniquement |
+| Irlande            | IE   | country file only       |
+| Islande            | IS   | fichier pays uniquement |
+| Italie             | IT   | 11                      |
+| Lituanie           | LT   | fichier pays uniquement |
+| Luxembourg         | LU   | country file only       |
+| Lettonie           | LV   | fichier pays uniquement |
+| Moldavie           | MD   | fichier pays uniquement |
+| Macédoine du Nord  | MK   | fichier pays uniquement |
+| Malte              | MT   | fichier pays uniquement |
+| Pays-Bas           | NL   | country file only       |
+| Norvège            | NO   | fichier pays uniquement |
+| Pologne            | PL   | fichier pays uniquement |
+| Portugal           | PT   | country file only       |
+| Roumanie           | RO   | fichier pays uniquement |
+| Serbie             | RS   | fichier pays uniquement |
+| Suède              | SE   | fichier pays uniquement |
+| Slovénie           | SI   | fichier pays uniquement |
+| Slovaquie          | SK   | fichier pays uniquement |
 
 ## Tableau des zones
 

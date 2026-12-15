@@ -51,20 +51,44 @@ Für jedes der folgenden Länder wird ein Satz CSVs erzeugt. Eine landesweite Li
 meist mehr Kanäle, als ein Funkgerät speichern kann: Verwenden Sie nach Möglichkeit eine
 Gebietsliste oder filtern Sie in CHIRP.
 
-| Land           | Code | Gebietslisten     |
-|----------------|------|-------------------|
-| Österreich     | AT   | country file only |
-| Belgien        | BE   | nur Länderdatei   |
-| Schweiz        | CH   | nur Länderdatei   |
-| Deutschland    | DE   | 19                |
-| Spanien        | ES   | 14                |
-| Frankreich     | FR   | 19                |
-| Großbritannien | GB   | 14                |
-| Irland         | IE   | country file only |
-| Italien        | IT   | 11                |
-| Luxemburg      | LU   | country file only |
-| Niederlande    | NL   | country file only |
-| Portugal       | PT   | country file only |
+| Land                    | Code | Gebietslisten     |
+|-------------------------|------|-------------------|
+| Albanien                | AL   | nur Länderdatei   |
+| Österreich              | AT   | country file only |
+| Bosnien und Herzegowina | BA   | nur Länderdatei   |
+| Belgien                 | BE   | nur Länderdatei   |
+| Bulgarien               | BG   | nur Länderdatei   |
+| Schweiz                 | CH   | nur Länderdatei   |
+| Zypern                  | CY   | nur Länderdatei   |
+| Tschechien              | CZ   | nur Länderdatei   |
+| Deutschland             | DE   | 19                |
+| Dänemark                | DK   | nur Länderdatei   |
+| Estland                 | EE   | nur Länderdatei   |
+| Spanien                 | ES   | 14                |
+| Finnland                | FI   | nur Länderdatei   |
+| Frankreich              | FR   | 19                |
+| Großbritannien          | GB   | 14                |
+| Griechenland            | GR   | nur Länderdatei   |
+| Kroatien                | HR   | nur Länderdatei   |
+| Ungarn                  | HU   | nur Länderdatei   |
+| Irland                  | IE   | country file only |
+| Island                  | IS   | nur Länderdatei   |
+| Italien                 | IT   | 11                |
+| Litauen                 | LT   | nur Länderdatei   |
+| Luxemburg               | LU   | country file only |
+| Lettland                | LV   | nur Länderdatei   |
+| Moldau                  | MD   | nur Länderdatei   |
+| Nordmazedonien          | MK   | nur Länderdatei   |
+| Malta                   | MT   | nur Länderdatei   |
+| Niederlande             | NL   | country file only |
+| Norwegen                | NO   | nur Länderdatei   |
+| Polen                   | PL   | nur Länderdatei   |
+| Portugal                | PT   | country file only |
+| Rumänien                | RO   | nur Länderdatei   |
+| Serbien                 | RS   | nur Länderdatei   |
+| Schweden                | SE   | nur Länderdatei   |
+| Slowenien               | SI   | nur Länderdatei   |
+| Slowakei                | SK   | nur Länderdatei   |
 
 ## Gebiets-Tabelle
 
