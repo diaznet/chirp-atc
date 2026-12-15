@@ -128,16 +128,18 @@ def render_tile(country: dict, i18n: dict, base_path: str) -> str:
         lines += ['        <li>{}</li>'.format(dataset_link(ds, i18n)) for ds in country['datasets']]
         lines.append('      </ul>')
     if country['areas']:
-        lines.append('      <h3>{}</h3>'.format(html.escape(i18n['areas_heading'])))
-        lines.append('      <ul class="areas">')
+        lines.append('      <details>')
+        lines.append('        <summary>{}</summary>'.format(html.escape(i18n['areas_heading'])))
+        lines.append('        <ul class="areas">')
         for area in country['areas']:
-            lines.append('        <li><span class="area-name">{}</span> <span class="ref-city">({})</span>'.format(
+            lines.append('          <li><span class="area-name">{}</span> <span class="ref-city">({})</span>'.format(
                 html.escape(area['name']), html.escape(area['reference_city'])))
-            lines.append('          <ul>')
-            lines += ['            <li>{}</li>'.format(dataset_link(ds, i18n)) for ds in area['datasets']]
-            lines.append('          </ul>')
-            lines.append('        </li>')
-        lines.append('      </ul>')
+            lines.append('            <ul>')
+            lines += ['              <li>{}</li>'.format(dataset_link(ds, i18n)) for ds in area['datasets']]
+            lines.append('            </ul>')
+            lines.append('          </li>')
+        lines.append('        </ul>')
+        lines.append('      </details>')
     lines.append('    </section>')
     return '\n'.join(lines)
 
@@ -223,7 +225,7 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
     """
     client_i18n = json.dumps({
         key: i18n[key] for key in (('countries', 'channel_singular', 'channel_plural',
-                                    'whole_country', 'toggle_circles') + ALL_TYPES)
+                                    'whole_country', 'toggle_circles', 'toggle_pins') + ALL_TYPES)
     })
     return """<!doctype html>
 <html lang="{html_lang}">
@@ -299,27 +301,32 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }}).addTo(map);
 
-  // On by default; the toggle control below can hide it. Pins are added
-  // straight to the map, not to this group, so they stay visible either way.
+  // Both on by default; the toggle control below can hide either independently.
   var circleGroup = L.layerGroup().addTo(map);
+  var pinGroup = L.layerGroup().addTo(map);
 
-  var ToggleCirclesControl = L.Control.extend({{
+  function addLayerToggle(div, group, label) {{
+    var labelEl = L.DomUtil.create('label', '', div);
+    var checkbox = L.DomUtil.create('input', '', labelEl);
+    checkbox.type = 'checkbox';
+    checkbox.checked = true;
+    labelEl.appendChild(document.createTextNode(' ' + label));
+    checkbox.addEventListener('change', function () {{
+      if (checkbox.checked) {{ map.addLayer(group); }} else {{ map.removeLayer(group); }}
+    }});
+  }}
+
+  var ToggleLayersControl = L.Control.extend({{
     options: {{ position: 'topright' }},
     onAdd: function () {{
       var div = L.DomUtil.create('div', 'leaflet-bar map-toggle');
-      var label = L.DomUtil.create('label', '', div);
-      var checkbox = L.DomUtil.create('input', '', label);
-      checkbox.type = 'checkbox';
-      checkbox.checked = true;
-      label.appendChild(document.createTextNode(' ' + I18N.toggle_circles));
+      addLayerToggle(div, circleGroup, I18N.toggle_circles);
+      addLayerToggle(div, pinGroup, I18N.toggle_pins);
       L.DomEvent.disableClickPropagation(div);
-      checkbox.addEventListener('change', function () {{
-        if (checkbox.checked) {{ map.addLayer(circleGroup); }} else {{ map.removeLayer(circleGroup); }}
-      }});
       return div;
     }}
   }});
-  map.addControl(new ToggleCirclesControl());
+  map.addControl(new ToggleLayersControl());
 
   Promise.all([
     fetch(BASE_PATH + '/data.json').then(function (r) {{ return r.json(); }}),
@@ -352,7 +359,7 @@ def render_map_html(i18n: dict, i18n_by_lang: dict, base_path: str, release_tag:
           .bindPopup(areaPopupHtml(area))
           .on('mouseover', function () {{ circle.setStyle(CIRCLE_HOVER_STYLE); circle.bringToFront(); }})
           .on('mouseout', function () {{ circle.setStyle(CIRCLE_STYLE); }})
-          .addTo(map);
+          .addTo(pinGroup);
       }});
     }});
   }});

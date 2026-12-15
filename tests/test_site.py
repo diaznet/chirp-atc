@@ -251,13 +251,16 @@ def test_quick_links_jump_to_each_tile(fixture_areas, fixture_dist, tmp_path):
     assert 'quick-links' not in (output / 'map.html').read_text(encoding='utf-8')
 
 
-def test_map_has_a_circle_toggle_on_by_default(fixture_areas, fixture_dist, tmp_path):
+def test_map_has_circle_and_pin_toggles_on_by_default(fixture_areas, fixture_dist, tmp_path):
     output = tmp_path / '_site'
     build_site.build_site(fixture_areas, fixture_dist, output, release_tag='airac-9999')
     text = (output / 'map.html').read_text(encoding='utf-8')
-    assert 'ToggleCirclesControl' in text
+    assert 'ToggleLayersControl' in text
     assert 'checkbox.checked = true' in text
     assert 'circleGroup' in text
+    assert 'pinGroup' in text
+    assert 'I18N.toggle_circles' in text
+    assert 'I18N.toggle_pins' in text
 
 
 def test_pin_hover_highlights_its_own_circle_not_the_default_style(fixture_areas, fixture_dist, tmp_path):
@@ -266,9 +269,10 @@ def test_pin_hover_highlights_its_own_circle_not_the_default_style(fixture_areas
     text = (output / 'map.html').read_text(encoding='utf-8')
     assert "on('mouseover', function () { circle.setStyle(CIRCLE_HOVER_STYLE)" in text
     assert "on('mouseout', function () { circle.setStyle(CIRCLE_STYLE)" in text
-    # Toggling circles off must not remove pins: markers are never added to circleGroup.
+    # Toggling circles off must not remove pins: markers go to their own pinGroup, not circleGroup.
     assert 'circleGroup.addLayer(circle)' in text
     assert 'circleGroup.addLayer(' not in text.replace('circleGroup.addLayer(circle)', '')
+    assert '.addTo(pinGroup)' in text
 
 
 def test_cycle_badge_links_to_the_release(fixture_areas, fixture_dist, tmp_path):

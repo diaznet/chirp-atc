@@ -100,6 +100,10 @@ h1 {
   white-space: nowrap;
 }
 
+.map-toggle label + label {
+  margin-top: 0.3rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -155,6 +159,20 @@ h1 {
   font-size: 0.95rem;
   margin: 0.75rem 0 0.25rem;
   color: var(--muted);
+}
+
+.tile details {
+  margin-top: 0.75rem;
+}
+
+.tile summary {
+  font-size: 0.95rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tile details[open] summary {
+  margin-bottom: 0.25rem;
 }
 
 .areas > li {
